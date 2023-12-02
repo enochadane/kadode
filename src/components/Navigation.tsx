@@ -1,5 +1,4 @@
 import { NavigationProps } from "@/types/form";
-import Link from "next/link";
 
 const Navigation: React.FC<NavigationProps> = ({
   activePage,
@@ -8,7 +7,7 @@ const Navigation: React.FC<NavigationProps> = ({
   const totalPages = 4;
 
   return (
-    <div className="flex justify-around">
+    <div className="flex space-x-4 justify-around">
       {[...Array(totalPages)].map((_, index) => (
         <button
           key={index}
@@ -17,7 +16,7 @@ const Navigation: React.FC<NavigationProps> = ({
           }}
         >
           <p
-            className={index <= activePage ? "text-blue-500" : "text-gray-400"}
+            className={index <= activePage ? "text-blue-800" : "text-gray-400"}
           >
             {index + 1 === activePage ? "——" : "——"}
           </p>

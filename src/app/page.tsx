@@ -2,12 +2,28 @@
 
 import Image from "next/image";
 import Gift from "./gift/page";
+import Navigation from "@/components/Navigation";
+import { useState } from "react";
+import { FormProvider } from "@/context/FormContext";
 
 export default function Home() {
+  const [activePage, setActivePage] = useState(0);
+
+  const handleFormSubmit = () => {
+    setActivePage((prevPage) => prevPage + 1);
+  };
+
+  const changePage = (pageNumber: number) => {
+    setActivePage(pageNumber);
+  };
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8 md:p-24">
-      <Image src="/images/logo.png" alt="logo" width={80} height={80} />
-      <Gift />
+    <main className="flex min-h-screen flex-col items-center justify-start p-8 md:p-24">
+      <FormProvider>
+        <Image src="/images/logo.png" alt="logo" width={80} height={80} />
+        <Navigation activePage={activePage} onPageChange={changePage} />
+        <Gift activePage={activePage} handleFormSubmit={handleFormSubmit} />
+      </FormProvider>
     </main>
   );
 }

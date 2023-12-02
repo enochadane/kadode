@@ -1,5 +1,5 @@
 import React from "react";
-import ContinueButton from "@/components/ContinueButton";
+import ContinueButton from "@/components/Form/ContinueButton";
 
 interface PaymentFormProps {
   onSubmit: () => void;
