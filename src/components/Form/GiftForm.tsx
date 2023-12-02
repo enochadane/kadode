@@ -13,7 +13,7 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
   const [email, setEmail] = useState("");
   const [occasion, setOccasion] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const { receiverInfo, setReceiverInfo } = useFormContext();
+  const { setReceiverInfo } = useFormContext();
 
   const handleContinue = () => {
     if (!name || !email || !occasion) {
