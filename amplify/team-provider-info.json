@@ -1,0 +1,15 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-kadode-dev-155359-authRole",
+      "UnauthRoleArn": "arn:aws:iam::366014607482:role/amplify-kadode-dev-155359-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::366014607482:role/amplify-kadode-dev-155359-authRole",
+      "Region": "us-west-2",
+      "DeploymentBucketName": "amplify-kadode-dev-155359-deployment",
+      "UnauthRoleName": "amplify-kadode-dev-155359-unauthRole",
+      "StackName": "amplify-kadode-dev-155359",
+      "StackId": "arn:aws:cloudformation:us-west-2:366014607482:stack/amplify-kadode-dev-155359/17f9b450-91db-11ee-addf-0613b0026c4d",
+      "AmplifyAppId": "d2laqp2vkvbx2q"
+    }
+  }
+}
