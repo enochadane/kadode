@@ -1,34 +1,39 @@
 "use client";
 
-import ContinueButton from "@/components/Form/ContinueButton";
-import Image from "next/image";
 import React, { useState } from "react";
+import Image from "next/image";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
-const LoginForm = () => {
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
-  });
+import ContinueButton from "@/components/Form/ContinueButton";
+import { GoogleSignInButton } from "@/components/Form/GoogleSigninButton";
+import ErrorMessage from "@/components/ErrorMessage";
 
-  const handleChange = (e: any) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
+const SigninForm = () => {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleCredentialsSignIn = () => {
-    console.log("Login form submitted:", formData);
-  };
+  const handleCredentialsSignIn = async () => {
+    const signInResponse = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
 
-  const handleGoogleSignIn = () => {
-    console.log("Sign in with Google clicked");
+    if (signInResponse && !signInResponse.error) {
+      router.push("/");
+    } else {
+      console.log("Error: ", signInResponse);
+      setErrorMessage("Your Email or Password is wrong!");
+    }
   };
 
   return (
     <div className="flex flex-col min-h-screen items-center justify-center">
       <Image src="/images/logo.png" alt="logo" width={80} height={80} />
+      {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
       <div className="max-w-md w-full p-6 bg-white rounded-md">
         <h2 className="text-2xl font-semibold mb-4">Sign in</h2>
         <div className="mb-4">
@@ -42,9 +47,11 @@ const LoginForm = () => {
             type="text"
             id="username"
             name="username"
-            value={formData.username}
+            defaultValue={email}
             placeholder="Enter your email address"
-            onChange={handleChange}
+            onChange={(e) => {
+              setEmail(e.target.value);
+            }}
             className="border border-gray-300 p-2 w-full rounded-lg"
             required
           />
@@ -60,9 +67,11 @@ const LoginForm = () => {
             type="password"
             id="password"
             name="password"
-            value={formData.password}
+            defaultValue={password}
             placeholder="Enter password"
-            onChange={handleChange}
+            onChange={(e) => {
+              setPassword(e.target.value);
+            }}
             className="border border-gray-300 p-2 w-full rounded-lg"
             required
           />
@@ -73,15 +82,10 @@ const LoginForm = () => {
           </button>
         </div>
         <ContinueButton text="Sign in" onClick={handleCredentialsSignIn} />
-        <button
-          onClick={handleGoogleSignIn}
-          className="bg-white hover:bg-red-700 text-gray-800 font-bold py-2 mt-5 px-4 border rounded-full w-full"
-        >
-          Sign in with Google
-        </button>
+        <GoogleSignInButton />
       </div>
     </div>
   );
 };
 
-export default LoginForm;
+export default SigninForm;

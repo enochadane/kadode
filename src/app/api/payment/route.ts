@@ -12,8 +12,8 @@ export async function POST(request: Request) {
       },
     ],
     mode: "payment",
-    success_url: `${process.env.ORIGIN}/payment/success`,
-    cancel_url: `${process.env.ORIGIN}/payment/cancel`,
+    success_url: `${process.env.DOMAIN}/payment/success`,
+    cancel_url: `${process.env.DOMAIN}/payment/cancel`,
   });
 
   return NextResponse.json(session.url);
