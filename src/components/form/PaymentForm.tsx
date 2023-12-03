@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import { useFormContext } from "@/context/FormContext";
-import ContinueButton from "@/components/Form/ContinueButton";
+import ContinueButton from "@/components/form/ContinueButton";
 
 interface PaymentFormProps {
   onSubmit: () => void;

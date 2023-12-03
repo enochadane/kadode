@@ -3,10 +3,10 @@ import React from "react";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 
-import GiftForm from "@/components/Form/GiftForm";
-import BudgetForm from "@/components/Form/BudgetForm";
-import MessageForm from "@/components/Form/MessageForm";
-import PaymentForm from "@/components/Form/PaymentForm";
+import GiftForm from "@/components/form/GiftForm";
+import BudgetForm from "@/components/form/BudgetForm";
+import MessageForm from "@/components/form/MessageForm";
+import PaymentForm from "@/components/form/PaymentForm";
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!

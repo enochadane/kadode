@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import ContinueButton from "@/components/Form/ContinueButton";
+import ContinueButton from "@/components/form/ContinueButton";
 import Image from "next/image";
 import { useFormContext } from "@/context/FormContext";
 import ErrorMessage from "../ErrorMessage";
