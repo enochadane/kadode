@@ -2,6 +2,7 @@ import { NextAuthOptions } from "next-auth";
 
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { signUpUserInCognito } from "@/utils/amplifyAuth";
 
 export const options: NextAuthOptions = {
   providers: [
@@ -14,6 +15,7 @@ export const options: NextAuthOptions = {
       async authorize(credentials, req) {
         // Add logic here to look up the user from the credentials supplied
         console.log(credentials, "from credentials");
+
         const user = { id: "1", name: "J Smith", email: "jsmith@example.com" };
 
         if (user) {
@@ -51,6 +53,15 @@ export const options: NextAuthOptions = {
         credentials,
         "signIn callaback called"
       );
+      // if ((credentials as any)?.isSignup) {
+      //   const email = (credentials as any)?.email;
+      //   const password = (credentials as any)?.password;
+      //   try {
+      //     const res = signUpUserInCognito({ username: email, email, password });
+      //   } catch (error) {
+      //     console.log("Error while creating user in cognito:", error);
+      //   }
+      // }
 
       if (!user) {
         return false;

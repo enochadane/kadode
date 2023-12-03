@@ -13,14 +13,78 @@ interface CredentialsFormProps {
   isSignup?: boolean;
   onSuccess: () => void;
 }
+import { Amplify } from "aws-amplify";
+import config from "@/amplifyconfiguration.json";
+Amplify.configure(config);
+
+import {
+  signUp,
+  confirmSignUp,
+  type ConfirmSignUpInput,
+  autoSignIn,
+  // signIn,
+  type SignInInput,
+  confirmSignIn,
+  signOut,
+} from "aws-amplify/auth";
+import VerifyCodeForm from "./VerifyCodeForm";
 
 const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [showVerificationPage, setshowVerificationPage] = useState(true);
+
+  async function handleCognitoSignUp({
+    username,
+    email,
+    password,
+  }: SignUpParameters) {
+    try {
+      const { isSignUpComplete, userId, nextStep } = await signUp({
+        username,
+        password,
+        options: {
+          userAttributes: {
+            email,
+          },
+          autoSignIn: true,
+        },
+      });
+
+      setshowVerificationPage(true);
+      console.log(userId);
+    } catch (error) {
+      console.log("error signing up:", error);
+    }
+  }
+
+    async function handleCognitoSignUpConfirmation({
+      username,
+      confirmationCode,
+    }: ConfirmSignUpInput) {
+      try {
+        const { isSignUpComplete, nextStep } = await confirmSignUp({
+          username,
+          confirmationCode,
+        });
+
+        onSuccess()
+      } catch (error) {
+        console.log("error confirming sign up", error);
+      }
+    }
 
   const handleCredentialsSignIn = async () => {
+    if (!email || !password) {
+      setErrorMessage("Please fill in all the required fields.");
+      return;
+    }
+
+    setErrorMessage(null);
+
     const signInResponse = await signIn("credentials", {
       email,
       password,
@@ -35,9 +99,23 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
     }
   };
 
-  const handleCredentialsSignUp = async () => {};
+  const handleCredentialsSignUp = async () => {
+    if (!email || !password) {
+      setErrorMessage("Please fill in all the required fields.");
+      return;
+    }
 
-  return (
+    if (password != confirmPassword) {
+      setErrorMessage("Passwords do not match.");
+      return;
+    }
+
+    setErrorMessage(null);
+
+    handleCognitoSignUp({ username: email, email, password });
+  };
+
+  return !showVerificationPage ? (
     <div className="flex flex-col min-h-screen items-center justify-center">
       <Image src="/images/logo.png" alt="logo" width={80} height={80} />
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
@@ -105,12 +183,12 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
             </label>
             <input
               type="password"
-              id="password"
-              name="password"
-              defaultValue={password}
+              id="confirm-password"
+              name="confirm-password"
+              defaultValue={confirmPassword}
               placeholder="Confirm password"
               onChange={(e) => {
-                setPassword(e.target.value);
+                setConfirmPassword(e.target.value);
               }}
               className="border border-gray-300 p-2 w-full rounded-lg"
               required
@@ -129,6 +207,8 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
         <GoogleSignInButton />
       </div>
     </div>
+  ) : (
+    <VerifyCodeForm email={email} onVerify={handleCognitoSignUpConfirmation} />
   );
 };
 

@@ -17,14 +17,12 @@ type SignUpParameters = {
   username: string;
   password: string;
   email: string;
-  phone_number: string;
 };
 
-export async function handleSignUp({
+export async function signUpUserInCognito({
   username,
-  password,
   email,
-  phone_number,
+  password,
 }: SignUpParameters) {
   try {
     const { isSignUpComplete, userId, nextStep } = await signUp({
@@ -33,16 +31,19 @@ export async function handleSignUp({
       options: {
         userAttributes: {
           email,
-          phone_number, // E.164 number convention
         },
-        // optional
-        autoSignIn: true, // or SignInOptions e.g { authFlowType: "USER_SRP_AUTH" }
+        autoSignIn: true,
       },
     });
 
-    console.log(userId);
+    return {
+      isSignUpComplete,
+      userId,
+      nextStep,
+    };
   } catch (error) {
     console.log("error signing up:", error);
+    throw new Error((error as any).message);
   }
 }
 
