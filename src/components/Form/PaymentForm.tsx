@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from "react";
 
-import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
-import axios from "axios";
-
 import { useFormContext } from "@/context/FormContext";
 import ContinueButton from "@/components/Form/ContinueButton";
 
@@ -33,18 +30,14 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ onSubmit }) => {
   }, [amount]);
 
   const handleContinue = async () => {
-    const { data } = await axios.post(
-      "/api/payment",
-      {
-        priceId,
+    const response = await fetch("/api/payment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
       },
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
-    console.log(data, 'create payment data')
+      body: JSON.stringify({ priceId }),
+    });
+    const data = await response.json()
     window.location.assign(data);
   };
 
