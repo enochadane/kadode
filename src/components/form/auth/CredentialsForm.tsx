@@ -21,11 +21,8 @@ import {
   signUp,
   confirmSignUp,
   type ConfirmSignUpInput,
-  autoSignIn,
-  // signIn,
+  signIn as CognitoSignIn,
   type SignInInput,
-  confirmSignIn,
-  signOut,
 } from "aws-amplify/auth";
 import VerifyCodeForm from "./VerifyCodeForm";
 
@@ -35,7 +32,7 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [showVerificationPage, setshowVerificationPage] = useState(true);
+  const [showVerificationPage, setshowVerificationPage] = useState(false);
 
   async function handleCognitoSignUp({
     username,
@@ -61,21 +58,38 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
     }
   }
 
-    async function handleCognitoSignUpConfirmation({
-      username,
-      confirmationCode,
-    }: ConfirmSignUpInput) {
-      try {
-        const { isSignUpComplete, nextStep } = await confirmSignUp({
-          username,
-          confirmationCode,
-        });
-
-        onSuccess()
-      } catch (error) {
-        console.log("error confirming sign up", error);
-      }
+  async function handleCognitoSignIn({ username, password }: SignInInput) {
+    try {
+      const { isSignedIn, nextStep } = await CognitoSignIn({
+        username,
+        password,
+      });
+      return {
+        isSignedIn,
+        nextStep,
+      };
+    } catch (error) {
+      console.log("error cognito signing in", error);
+      setErrorMessage("error cognito signing in");
+      return;
     }
+  }
+
+  async function handleCognitoSignUpConfirmation({
+    username,
+    confirmationCode,
+  }: ConfirmSignUpInput) {
+    try {
+      const { isSignUpComplete, nextStep } = await confirmSignUp({
+        username,
+        confirmationCode,
+      });
+
+      onSuccess();
+    } catch (error) {
+      console.log("error confirming sign up", error);
+    }
+  }
 
   const handleCredentialsSignIn = async () => {
     if (!email || !password) {
@@ -85,9 +99,18 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
 
     setErrorMessage(null);
 
+    const userExists = await handleCognitoSignIn({ username: email, password });
+    if (!userExists) {
+      setErrorMessage("Error signing in.");
+      return;
+    }
+
+    setErrorMessage(null);
+
     const signInResponse = await signIn("credentials", {
       email,
       password,
+      userIsInCognito: true,
       redirect: false,
     });
 
@@ -112,7 +135,7 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
 
     setErrorMessage(null);
 
-    handleCognitoSignUp({ username: email, email, password });
+    await handleCognitoSignUp({ username: email, email, password });
   };
 
   return !showVerificationPage ? (

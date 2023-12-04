@@ -2,7 +2,49 @@ import { NextAuthOptions } from "next-auth";
 
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { signUpUserInCognito } from "@/utils/amplifyAuth";
+import { CognitoIdentityProvider as CognitoIdentityServiceProvider } from "@aws-sdk/client-cognito-identity-provider";
+import AWS from "aws-sdk";
+
+AWS.config.update({
+  region: process.env.COGNITO_USER_POOL_REGION,
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID as string,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY as string,
+  },
+  httpOptions: {
+    timeout: 400000,
+  },
+});
+
+const cognito = new AWS.CognitoIdentityServiceProvider({
+  apiVersion: "2016-04-18",
+  region: process.env.COGNITO_USER_POOL_REGION,
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID as string,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY as string,
+  },
+});
+
+async function checkUserExists(email: string) {
+  try {
+    const cognitoParams = {
+      UserPoolId: process.env.COGNITO_USER_POOL_ID as string,
+      Username: email,
+    };
+
+    const user = await cognito.adminGetUser(cognitoParams).promise();
+    console.log("User exists", user);
+    return true;
+  } catch (error) {
+    if ((error as any).code === "UserNotFoundException") {
+      console.log("User not found");
+      return false;
+    } else {
+      console.error("Error checking user:", error);
+      throw error;
+    }
+  }
+}
 
 export const options: NextAuthOptions = {
   providers: [
@@ -13,19 +55,19 @@ export const options: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials, req) {
-        // Add logic here to look up the user from the credentials supplied
-        console.log(credentials, "from credentials");
-
-        const user = { id: "1", name: "J Smith", email: "jsmith@example.com" };
+        let user;
+        if ((credentials as any).userIsInCognito) {
+          user = {
+            id: (credentials as any).email,
+            email: (credentials as any).email,
+          };
+        }
+        console.log(credentials, user, "from credentials");
 
         if (user) {
-          // Any object returned will be saved in `user` property of the JWT
           return user;
         } else {
-          // If you return null then an error will be displayed advising the user to check their details.
           return null;
-
-          // You can also Reject this callback with an Error thus the user will be sent to the error page with the error message as a query parameter
         }
       },
     }),
@@ -53,15 +95,6 @@ export const options: NextAuthOptions = {
         credentials,
         "signIn callaback called"
       );
-      // if ((credentials as any)?.isSignup) {
-      //   const email = (credentials as any)?.email;
-      //   const password = (credentials as any)?.password;
-      //   try {
-      //     const res = signUpUserInCognito({ username: email, email, password });
-      //   } catch (error) {
-      //     console.log("Error while creating user in cognito:", error);
-      //   }
-      // }
 
       if (!user) {
         return false;
