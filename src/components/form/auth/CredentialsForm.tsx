@@ -13,18 +13,6 @@ interface CredentialsFormProps {
   isSignup?: boolean;
   onSuccess: () => void;
 }
-import { Amplify } from "aws-amplify";
-import config from "@/amplifyconfiguration.json";
-Amplify.configure(config);
-
-import {
-  signUp,
-  confirmSignUp,
-  type ConfirmSignUpInput,
-  signIn as CognitoSignIn,
-  type SignInInput,
-} from "aws-amplify/auth";
-import VerifyCodeForm from "./VerifyCodeForm";
 
 const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
   const router = useRouter();
@@ -32,76 +20,10 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [showVerificationPage, setshowVerificationPage] = useState(false);
-
-  async function handleCognitoSignUp({
-    username,
-    email,
-    password,
-  }: SignUpParameters) {
-    try {
-      const { isSignUpComplete, userId, nextStep } = await signUp({
-        username,
-        password,
-        options: {
-          userAttributes: {
-            email,
-          },
-          autoSignIn: true,
-        },
-      });
-
-      setshowVerificationPage(true);
-      console.log(userId);
-    } catch (error) {
-      console.log("error signing up:", error);
-    }
-  }
-
-  async function handleCognitoSignIn({ username, password }: SignInInput) {
-    try {
-      const { isSignedIn, nextStep } = await CognitoSignIn({
-        username,
-        password,
-      });
-      return {
-        isSignedIn,
-        nextStep,
-      };
-    } catch (error) {
-      console.log("error cognito signing in", error);
-      setErrorMessage("error cognito signing in");
-      return;
-    }
-  }
-
-  async function handleCognitoSignUpConfirmation({
-    username,
-    confirmationCode,
-  }: ConfirmSignUpInput) {
-    try {
-      const { isSignUpComplete, nextStep } = await confirmSignUp({
-        username,
-        confirmationCode,
-      });
-
-      onSuccess();
-    } catch (error) {
-      console.log("error confirming sign up", error);
-    }
-  }
 
   const handleCredentialsSignIn = async () => {
     if (!email || !password) {
       setErrorMessage("Please fill in all the required fields.");
-      return;
-    }
-
-    setErrorMessage(null);
-
-    const userExists = await handleCognitoSignIn({ username: email, password });
-    if (!userExists) {
-      setErrorMessage("Error signing in.");
       return;
     }
 
@@ -133,12 +55,31 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
       return;
     }
 
-    setErrorMessage(null);
+    try {
+      const response = await fetch("/api/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
 
-    await handleCognitoSignUp({ username: email, email, password });
+      if (!response.ok) {
+        throw new Error("Failed to create user.");
+      }
+
+      const data = await response.json();
+      console.log(data, 'user created.')
+      onSuccess()
+    } catch (error) {}
+
+    setErrorMessage(null);
   };
 
-  return !showVerificationPage ? (
+  return (
     <div className="flex flex-col min-h-screen items-center justify-center">
       <Image src="/images/logo.png" alt="logo" width={80} height={80} />
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
@@ -230,8 +171,6 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
         <GoogleSignInButton />
       </div>
     </div>
-  ) : (
-    <VerifyCodeForm email={email} onVerify={handleCognitoSignUpConfirmation} />
   );
 };
 

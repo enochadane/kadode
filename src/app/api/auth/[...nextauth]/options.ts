@@ -2,49 +2,10 @@ import { NextAuthOptions } from "next-auth";
 
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { CognitoIdentityProvider as CognitoIdentityServiceProvider } from "@aws-sdk/client-cognito-identity-provider";
-import AWS from "aws-sdk";
 
-AWS.config.update({
-  region: process.env.COGNITO_USER_POOL_REGION,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID as string,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY as string,
-  },
-  httpOptions: {
-    timeout: 400000,
-  },
-});
+import bcrypt from "bcrypt";
 
-const cognito = new AWS.CognitoIdentityServiceProvider({
-  apiVersion: "2016-04-18",
-  region: process.env.COGNITO_USER_POOL_REGION,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID as string,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY as string,
-  },
-});
-
-async function checkUserExists(email: string) {
-  try {
-    const cognitoParams = {
-      UserPoolId: process.env.COGNITO_USER_POOL_ID as string,
-      Username: email,
-    };
-
-    const user = await cognito.adminGetUser(cognitoParams).promise();
-    console.log("User exists", user);
-    return true;
-  } catch (error) {
-    if ((error as any).code === "UserNotFoundException") {
-      console.log("User not found");
-      return false;
-    } else {
-      console.error("Error checking user:", error);
-      throw error;
-    }
-  }
-}
+import UserRepository from "@/repositories/user";
 
 export const options: NextAuthOptions = {
   providers: [
@@ -55,18 +16,23 @@ export const options: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials, req) {
-        let user;
-        if ((credentials as any).userIsInCognito) {
-          user = {
-            id: (credentials as any).email,
-            email: (credentials as any).email,
-          };
-        }
-        console.log(credentials, user, "from credentials");
+        try {
+          const user = await UserRepository.getByEmail(
+            (credentials as { email?: string })?.email ?? ""
+          );
 
-        if (user) {
-          return user;
-        } else {
+          const match = await bcrypt.compare(
+            credentials?.password as string,
+            user.password
+          );
+
+          if (user && match) {
+            return user;
+          } else {
+            return null;
+          }
+        } catch (error) {
+          console.error("Error fetching user data:", error);
           return null;
         }
       },
@@ -87,14 +53,21 @@ export const options: NextAuthOptions = {
       email,
       credentials,
     }): Promise<boolean> {
-      console.log(
-        user,
-        account,
-        profile,
-        email,
-        credentials,
-        "signIn callaback called"
-      );
+      try {
+        const existingUser = await UserRepository.getByEmail(
+          user.email as string
+        );
+
+        if (!existingUser) {
+          await UserRepository.create({
+            email: user.email,
+          });
+
+        }
+      } catch (error) {
+        console.log("Error when creating a google user", error);
+        return false;
+      }
 
       if (!user) {
         return false;
@@ -112,9 +85,9 @@ export const options: NextAuthOptions = {
       console.log(session, token, "session callback called");
       return session;
     },
-    async jwt({ token, user, account, profile }) {
+    async jwt({ token, user, account, profile, isNewUser }) {
       token.accessToken = account?.access_token;
-      console.log(token, account, "jwt callback called");
+      console.log(user, "jwt callback called");
       return token;
     },
   },

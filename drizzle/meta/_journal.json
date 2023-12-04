@@ -1,0 +1,27 @@
+{
+  "version": "5",
+  "dialect": "pg",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1701721030627,
+      "tag": "0000_cultured_thunderbolt",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1701722401950,
+      "tag": "0001_freezing_husk",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1701729138039,
+      "tag": "0002_redundant_ken_ellis",
+      "breakpoints": true
+    }
+  ]
+}
