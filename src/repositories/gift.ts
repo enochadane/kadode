@@ -13,10 +13,11 @@ class GiftRepository {
     }
   }
 
-  static async create(createData: Partial<Gift> | any): Promise<Partial<Gift> | any> {
+  static async create(
+    createData: Partial<Gift> | any
+  ): Promise<Partial<Gift> | any> {
     const giftUUID = uuidv4();
     const giftRepository = new GiftRepository(giftUUID);
-
     const giftData = { uuid: giftUUID, ...createData };
     const gift = await giftRepository.db.insert(gifts).values(giftData);
 

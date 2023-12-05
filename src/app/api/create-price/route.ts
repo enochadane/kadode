@@ -3,7 +3,7 @@ import { stripe } from "@/utils/stripe";
 
 export async function POST(request: Request) {
   const data = await request.json();
-  const { amount } = data;
+  const { total: amount } = data;
 
   try {
     const price = await stripe.prices.create({

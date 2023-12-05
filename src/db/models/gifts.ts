@@ -28,11 +28,11 @@ export const postsRelations = relations(gifts, ({ one }) => ({
 export const insertGiftSchema = createInsertSchema(gifts, {
   uuid: z.string().uuid().optional(),
   giverUserUUID: z.string().uuid(),
-  receiverName: z.string().min(1),
+  receiverName: z.string(),
   receiverEmail: z.string().email(),
-  occasion: z.string().min(1),
+  occasion: z.string(),
   amount: z.string(),
-  message: z.string().min(1),
+  message: z.string(),
 });
 
 export const selectGiftSchema = createSelectSchema(gifts);

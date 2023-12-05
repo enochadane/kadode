@@ -14,7 +14,8 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
-  const email = await request.json();
+  const { searchParams } = new URL(request.url);
+  const email = searchParams.get("email");
   const user = await UserRepository.getByEmail(email as string);
 
   return NextResponse.json({ user });

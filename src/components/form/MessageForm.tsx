@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ContinueButton from "@/components/form/ContinueButton";
 import Image from "next/image";
 import { useFormContext } from "@/context/FormContext";
@@ -9,11 +9,41 @@ interface MessageFormProps {
 }
 
 const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
+  const { budget, receiverInfo, personalMessage } = useFormContext();
+  const [amount, setAmount] = useState(budget);
+  const [priceId, setPriceId] = useState("");
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const { setPersonalMessage } = useFormContext();
 
-  const handleContinue = () => {
+  const formatAmount = (value: number) =>
+    value.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+  const taxRate = 0.1;
+  const surchargeRate = 0.2;
+  const subtotal = amount;
+  const tax = parseInt(subtotal, 10) * taxRate;
+  const surcharge = parseInt(subtotal, 10) * surchargeRate;
+  const total = parseInt(subtotal, 10) + tax + surcharge;
+
+  useEffect(() => {
+    const createPrice = async () => {
+      const response = await fetch("/api/create-price", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ total }),
+      });
+
+      const data = await response.json();
+      setPriceId(data.priceId);
+    };
+
+    createPrice();
+  }, [total]);
+
+  const handleContinue = async () => {
     if (!message) {
       setErrorMessage("Please add a message to proceed.");
       return;
@@ -23,7 +53,26 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
 
     setPersonalMessage(message);
 
-    onSubmit();
+    localStorage.setItem(
+      "giftData",
+      JSON.stringify({
+        receiverName: receiverInfo.name,
+        receiverEmail: receiverInfo.email,
+        occasion: receiverInfo.occasion,
+        amount,
+        message,
+      })
+    );
+
+    const response = await fetch("/api/payment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ priceId }),
+    });
+    const data = await response.json();
+    window.location.assign(data);
   };
 
   return (
@@ -60,26 +109,28 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
             </div>
             <div className="ml-4">
               <p className="text-sm">Amazon Gift Card</p>
-              <span className="text-sm">$10.00</span>
+              <span className="text-sm">
+                {formatAmount(parseInt(amount, 10))}
+              </span>
             </div>
           </div>
           <div className="p-4 border-y">
             <div className="flex items-center justify-between">
               <p>Item subtotal</p>
-              <span>$8.95</span>
+              <span>{formatAmount(parseInt(subtotal))}</span>
             </div>
             <div className="flex items-center justify-between">
               <p>Tax</p>
-              <span>$1.00</span>
+              <span>{formatAmount(tax)}</span>
             </div>
             <div className="flex items-center justify-between">
               <p>Surcharge</p>
-              <span>$2.00</span>
+              <span>{formatAmount(surcharge)}</span>
             </div>
           </div>
           <div className="flex items-center justify-between p-4">
             <p>Total</p>
-            <span>$11.95</span>
+            <span>{formatAmount(total)}</span>
           </div>
         </div>
       </div>
