@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import ContinueButton from "@/components/form/ContinueButton";
 

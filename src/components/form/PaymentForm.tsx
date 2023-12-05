@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 
 import { useFormContext } from "@/context/FormContext";
@@ -37,7 +39,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ onSubmit }) => {
       },
       body: JSON.stringify({ priceId }),
     });
-    const data = await response.json()
+    const data = await response.json();
     window.location.assign(data);
   };
 

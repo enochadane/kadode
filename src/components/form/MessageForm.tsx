@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import ContinueButton from "@/components/form/ContinueButton";
 import Image from "next/image";
