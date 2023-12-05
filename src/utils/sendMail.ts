@@ -34,8 +34,7 @@ export const sendKadodeMail = async ({
   };
 
   try {
-    const emailRes = await client.messages.create(DOMAIN, messageData);
-    console.log(emailRes, "email response");
+    await client.messages.create(DOMAIN, messageData);
   } catch (error) {
     console.log("Error sending email:", error);
   }
