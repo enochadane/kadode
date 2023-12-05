@@ -10,7 +10,6 @@ const SuccessPage = () => {
   if (storedData) {
     giftData = JSON.parse(storedData);
   }
-  console.log(giftData, "gift data from local storage");
   const { data } = useSession();
   const { user } = data ?? {};
 
@@ -25,6 +24,7 @@ const SuccessPage = () => {
           body: JSON.stringify({
             giverUserUUID,
             ...giftData,
+            senderName: user?.name || user?.email,
           }),
         });
 
@@ -51,7 +51,6 @@ const SuccessPage = () => {
     };
 
     if (user?.email && localStorage.getItem("giftData")) {
-      console.log(localStorage.getItem("giftData"), "gift data exists");
       fetchUserInfo();
       window.localStorage.clear();
     }

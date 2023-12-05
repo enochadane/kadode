@@ -1,4 +1,18 @@
-function generateEmailTemplate() {
+import path from "path";
+
+interface EmailInput {
+  name: string;
+  message: string;
+  giftCardLink: string;
+}
+
+const imagePath = path.join(__dirname, "/images/logo.png");
+
+export const generateEmailTemplate = ({
+  name,
+  message,
+  giftCardLink,
+}: EmailInput) => {
   return `
     <!DOCTYPE html>
     <html lang="en">
@@ -68,12 +82,11 @@ function generateEmailTemplate() {
     <body>
       <div class="container">
         <div class="content">
-          <div class="header">You got a gift from John Marriot! 🎉</div>
+          <div class="header">You got a gift from John ${name}! 🎉</div>
           <div class="message">
-            <p>Hey Darren, things got a bit heated yesterday, hope this helps you cool off. 😊</p>
-            <p>Stay strong bro!</p>
+            <p>${message} 😊</p>
           </div>
-          <img class="image" src="https://example.com/your-image.jpg" alt="Gift Image">
+          <img class="image" src=${imagePath} alt="Gift Image">
           <a href="#" class="button">Claim your Gift</a>
         </div>
         <div class="footer">
@@ -81,9 +94,7 @@ function generateEmailTemplate() {
         </div>
       </div>
     </body>
-    
+
     </html>
   `;
-}
-
-module.exports = generateEmailTemplate;
+};
