@@ -7,7 +7,7 @@ import { useFormContext } from "@/context/FormContext";
 import ErrorMessage from "@/components/ErrorMessage";
 
 interface GiftFormProps {
-  onSubmit: () => void;
+  onSubmit: Function;
 }
 
 const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {

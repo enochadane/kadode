@@ -6,7 +6,7 @@ import { useFormContext } from "@/context/FormContext";
 import ContinueButton from "@/components/form/ContinueButton";
 
 interface PaymentFormProps {
-  onSubmit: () => void;
+  onSubmit: Function;
 }
 
 const PaymentForm: React.FC<PaymentFormProps> = ({ onSubmit }) => {

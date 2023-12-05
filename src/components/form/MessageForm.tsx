@@ -7,7 +7,7 @@ import { useFormContext } from "@/context/FormContext";
 import ErrorMessage from "../ErrorMessage";
 
 interface MessageFormProps {
-  onSubmit: () => void;
+  onSubmit: Function;
 }
 
 const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {

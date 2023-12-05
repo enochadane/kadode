@@ -1,12 +1,8 @@
-import path from "path";
-
 interface EmailInput {
   name: string;
   message: string;
   giftCardLink: string;
 }
-
-const imagePath = path.join(__dirname, "/images/logo.png");
 
 export const generateEmailTemplate = ({
   name,
@@ -86,7 +82,6 @@ export const generateEmailTemplate = ({
           <div class="message">
             <p>${message} 😊</p>
           </div>
-          <img class="image" src=${imagePath} alt="Gift Image">
           <a href="#" class="button">Claim your Gift</a>
         </div>
         <div class="footer">

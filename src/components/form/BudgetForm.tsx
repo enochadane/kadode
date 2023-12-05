@@ -7,7 +7,7 @@ import ErrorMessage from "@/components/ErrorMessage";
 import { useFormContext } from "@/context/FormContext";
 
 interface BudgetFormProps {
-  onSubmit: () => void;
+  onSubmit: Function;
 }
 
 const BudgetForm: React.FC<BudgetFormProps> = ({ onSubmit }) => {
