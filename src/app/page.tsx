@@ -5,8 +5,16 @@ import Image from "next/image";
 import Gift from "@/app/gift/page";
 import Navigation from "@/components/Navigation";
 import { FormProvider } from "@/context/FormContext";
+import { useSession } from "next-auth/react";
+import SignInPage from "./signin/page";
 
 export default function Home() {
+  const { data: session } = useSession();
+
+  return !session ? <SignInPage /> : <HomePage />;
+}
+
+function HomePage() {
   const [activePage, setActivePage] = useState(0);
 
   const handleFormSubmit = () => {

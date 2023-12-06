@@ -14,7 +14,7 @@ const Navigation: React.FC<NavigationProps> = ({
         <button
           key={index}
           onClick={() => {
-            onPageChange(index);
+            // onPageChange(index);
           }}
         >
           <p
