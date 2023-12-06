@@ -5,6 +5,13 @@ export interface NavigationProps {
   onPageChange: Function;
 }
 
+export interface GiftPageProps {
+  params: {
+    activePage: number;
+    onFormSubmit: Function;
+  };
+}
+
 export interface FormContextProps {
   receiverInfo: {
     name: string;

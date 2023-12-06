@@ -46,6 +46,7 @@
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
+    "@types/uuid": "^9.0.7",
     "drizzle-kit": "^0.20.6"
   }
 }

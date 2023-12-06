@@ -1,15 +1,11 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 
 const SuccessPage = () => {
-  let giftData: any;
-  const storedData = localStorage.getItem("giftData");
-  if (storedData) {
-    giftData = JSON.parse(storedData);
-  }
+  const [giftData, setGiftData] = useState({});
   const { data } = useSession();
   const { user } = data ?? {};
 
@@ -34,10 +30,14 @@ const SuccessPage = () => {
         console.log("Error creating gift:", error);
       }
     },
-    [giftData]
+    [giftData, user?.email, user?.name]
   );
 
   useEffect(() => {
+    const storedData = window.localStorage.getItem("giftData");
+    if (storedData) {
+      setGiftData(JSON.parse(storedData));
+    }
     const fetchUserInfo = async () => {
       try {
         const response = await fetch(`/api/users?email=${user?.email}`);
@@ -50,7 +50,7 @@ const SuccessPage = () => {
       }
     };
 
-    if (user?.email && localStorage.getItem("giftData")) {
+    if (user?.email && window.localStorage.getItem("giftData")) {
       fetchUserInfo();
       window.localStorage.clear();
     }

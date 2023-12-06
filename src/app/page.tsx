@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import Gift from "./gift/page";
-import Navigation from "@/components/Navigation";
 import { useState } from "react";
+import Image from "next/image";
+import Gift from "@/app/gift/page";
+import Navigation from "@/components/Navigation";
 import { FormProvider } from "@/context/FormContext";
 
 export default function Home() {
@@ -22,7 +22,7 @@ export default function Home() {
       <FormProvider>
         <Image src="/images/logo.png" alt="logo" width={80} height={80} />
         <Navigation activePage={activePage} onPageChange={changePage} />
-        <Gift activePage={activePage} handleFormSubmit={handleFormSubmit} />
+        <Gift params={{ activePage, onFormSubmit: handleFormSubmit }} />
       </FormProvider>
     </main>
   );

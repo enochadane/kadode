@@ -1,3 +1,5 @@
+"use client";
+
 import { NavigationProps } from "@/types/form";
 
 const Navigation: React.FC<NavigationProps> = ({
