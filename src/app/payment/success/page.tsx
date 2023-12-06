@@ -3,11 +3,26 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import SignInPage from "@/app/signin/page";
+
+export default function Home() {
+  const router = useRouter();
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    if (!session) {
+      router.push("/signin");
+    }
+  }, [router, session]);
+
+  return !session ? <SignInPage /> : <SuccessPage />;
+}
 
 const SuccessPage = () => {
   const [giftData, setGiftData] = useState({});
-  const { data } = useSession();
-  const { user } = data ?? {};
+  const { data: session } = useSession();
+  const { user } = session ?? {};
 
   const createGift = useCallback(
     async (giverUserUUID: string) => {
@@ -73,5 +88,3 @@ const SuccessPage = () => {
     </div>
   );
 };
-
-export default SuccessPage;

@@ -1,4 +1,23 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
+import SignInPage from "@/app/signin/page";
+
+export default function Home() {
+  const router = useRouter();
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    if (!session) {
+      router.push("/signin");
+    }
+  }, [router, session]);
+
+  return !session ? <SignInPage /> : <CancelPage />;
+}
 
 const CancelPage = () => {
   return (
@@ -17,5 +36,3 @@ const CancelPage = () => {
     </div>
   );
 };
-
-export default CancelPage;
