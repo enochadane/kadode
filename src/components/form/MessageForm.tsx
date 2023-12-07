@@ -21,12 +21,10 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
   const formatAmount = (value: number) =>
     value.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
-  const taxRate = 0.1;
   const surchargeRate = 0.2;
   const subtotal = amount;
-  const tax = parseInt(subtotal, 10) * taxRate;
   const surcharge = parseInt(subtotal, 10) * surchargeRate;
-  const total = parseInt(subtotal, 10) + tax + surcharge;
+  const total = parseInt(subtotal, 10) + surcharge;
 
   useEffect(() => {
     const createPrice = async () => {
@@ -120,10 +118,6 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
             <div className="flex items-center justify-between">
               <p>Item subtotal</p>
               <span>{formatAmount(parseInt(subtotal))}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <p>Tax</p>
-              <span>{formatAmount(tax)}</span>
             </div>
             <div className="flex items-center justify-between">
               <p>Surcharge</p>

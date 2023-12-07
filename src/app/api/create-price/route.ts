@@ -12,6 +12,7 @@ export async function POST(request: Request) {
       },
       unit_amount: amount * 100,
       currency: "usd",
+      tax_behavior: "exclusive",
     });
 
     return NextResponse.json({ priceId: price.id });
