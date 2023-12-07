@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 import ContinueButton from "@/components/form/ContinueButton";
@@ -12,6 +12,22 @@ import ErrorMessage from "@/components/ErrorMessage";
 interface CredentialsFormProps {
   isSignup?: boolean;
   onSuccess: () => void;
+}
+
+export default function SignInUp({
+  isSignup,
+  onSuccess,
+}: CredentialsFormProps) {
+  const router = useRouter();
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    if (!session) {
+      router.push("/");
+    }
+  }, [router, session]);
+
+  return <CredentialsForm isSignup={isSignup} onSuccess={onSuccess} />;
 }
 
 const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
@@ -72,8 +88,8 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
       }
 
       const data = await response.json();
-      console.log(data, 'user created.')
-      onSuccess()
+      console.log(data, "user created.");
+      onSuccess();
     } catch (error) {}
 
     setErrorMessage(null);
@@ -173,5 +189,3 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
     </div>
   );
 };
-
-export default CredentialsForm;

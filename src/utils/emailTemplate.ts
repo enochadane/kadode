@@ -78,7 +78,7 @@ export const generateEmailTemplate = ({
     <body>
       <div class="container">
         <div class="content">
-          <div class="header">You got a gift from John ${name}! 🎉</div>
+          <div class="header">You got a gift from ${name}! 🎉</div>
           <div class="message">
             <p>${message} 😊</p>
           </div>
