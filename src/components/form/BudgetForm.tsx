@@ -45,7 +45,7 @@ const BudgetForm: React.FC<BudgetFormProps> = ({ onSubmit }) => {
   };
 
   return (
-    <div className="p-4">
+    <div className="p-4 text-gray-800">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
       <h2 className="text-xl font-semibold mb-4">What's your budget?</h2>
@@ -55,7 +55,7 @@ const BudgetForm: React.FC<BudgetFormProps> = ({ onSubmit }) => {
           {["5", "10", "25", "50"].map((budgetOption) => (
             <button
               key={budgetOption}
-              className={`border border-gray-300 p-4 text-center font-bold text-2xl text-gray-800 rounded-md ${
+              className={`border border-gray-300 px-4 py-8 text-center font-bold text-3xl text-gray-600 rounded-md ${
                 selectedBudget === budgetOption
                   ? "bg-blue-50 border-blue-800"
                   : ""
@@ -69,21 +69,22 @@ const BudgetForm: React.FC<BudgetFormProps> = ({ onSubmit }) => {
 
         {selectedBudget === "custom" ? (
           <div className="py-4">
-            <label className="block mb-2">
-              Enter Custom Budget
+            <label className="block mb-2 space-y-2">
+              <p>Enter Custom Budget</p>
               <input
                 type="text"
                 defaultValue={customBudget}
+                placeholder="ex: 15"
                 onChange={(e) => {
                   setCustomBudget(e.target.value);
                 }}
-                className="border border-gray-300 block p-2 w-32"
+                className="border border-gray-300 block p-2 w-full rounded-lg"
               />
             </label>
           </div>
         ) : (
           <button
-            className={`w-full mt-4 border border-gray-300 p-4 text-center font-bold text-2xl text-gray-800 rounded-md ${
+            className={`w-full mt-4 border border-gray-300 px-4 py-8 text-center font-bold text-2xl text-gray-600 rounded-md ${
               selectedBudget === "custom" ? "bg-blue-50 border-blue-800" : ""
             }`}
             onClick={() => setselectedBudget("custom")}

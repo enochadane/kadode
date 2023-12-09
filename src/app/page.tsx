@@ -26,10 +26,15 @@ function HomePage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-start p-8 md:p-24">
+    <main className="flex min-h-screen flex-col justify-start w-full p-8 md:p-24 font-sans">
       <FormProvider>
-        <Image src="/images/logo.png" alt="logo" width={80} height={80} />
-        <Navigation activePage={activePage} onPageChange={changePage} />
+        <div className="flex items-center justify-center mb-2">
+          <Image src="/images/logo.png" alt="logo" width={50} height={50} />
+          <h1 className="text-3xl font-bold text-gray-800 ml-2">kadode</h1>
+        </div>
+        <div className="flex justify-center">
+          <Navigation activePage={activePage} onPageChange={changePage} />
+        </div>
         <Gift params={{ activePage, onFormSubmit: handleFormSubmit }} />
       </FormProvider>
     </main>

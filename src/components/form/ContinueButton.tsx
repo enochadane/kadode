@@ -10,7 +10,7 @@ interface ContinueButtonProps {
 const ContinueButton: React.FC<ContinueButtonProps> = ({ onClick, text }) => {
   return (
     <button
-      className="w-full bg-blue-800 text-white py-2 px-4 mt-4 rounded-full"
+      className="w-full bg-blue-800 text-white text-xl font-semibold py-3 px-4 mt-8 rounded-full"
       onClick={onClick}
     >
       {text}

@@ -38,40 +38,42 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
 
       <h2 className="text-xl font-semibold mb-4">Who's the gift for?</h2>
 
-      <div>
-        <label className="block mb-2">
-          Receiver name
+      <div className="text-gray-800 space-y-4">
+        <label className="block mb-2 space-y-2">
+          <p>Receiver name</p>
           <input
             type="text"
-            className="border border-gray-300 p-2 w-full"
+            className="border border-gray-300 p-2 w-full outline-none rounded-lg"
             value={name}
+            placeholder="Enter name"
             onChange={(e) => {
               setName(e.target.value);
             }}
           />
         </label>
-        <label className="block mb-2">
-          Receiver email
+        <label className="block mb-2 space-y-2">
+          <p>Receiver email</p>
           <input
             type="text"
-            className="border border-gray-300 p-2 w-full"
+            className="border border-gray-300 p-2 w-full outline-none rounded-lg"
             value={email}
+            placeholder="Enter receiver email"
             onChange={(e) => {
               setEmail(e.target.value);
             }}
           />
         </label>
-        <label className="block mb-2">
-          What's the occasion
+        <label className="block mb-2 space-y-2">
+          <p>What's the occasion</p>
           <select
-            className="border border-gray-300 p-2 w-full"
+            className="border bg-white p-2 w-full outline-none rounded-lg"
             value={occasion}
             onChange={(e) => {
               setOccasion(e.target.value);
             }}
           >
-            <option value="" disabled selected>
-              Select Occasion
+            <option value="" disabled selected className="text-gray-400">
+              Select an occasion
             </option>
             <option value="newyear">New year</option>
             <option value="birthday">Birthday</option>

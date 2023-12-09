@@ -18,7 +18,7 @@ const Gift: React.FC<GiftPageProps> = ({
   params: { activePage, onFormSubmit },
 }) => {
   return (
-    <div className="max-w-md mx-auto mt-8">
+    <div className="w-full md:max-w-md mx-auto mt-8">
       {activePage === 0 && <GiftForm onSubmit={onFormSubmit} />}
       {activePage === 1 && <BudgetForm onSubmit={onFormSubmit} />}
       {activePage === 2 && (

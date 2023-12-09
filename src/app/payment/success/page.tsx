@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSession } from "next-auth/react";
+import ErrorMessage from "@/components/ErrorMessage";
 
 const SuccessPage = () => {
   const [giftData, setGiftData] = useState({
@@ -13,6 +14,8 @@ const SuccessPage = () => {
     amount: "",
     message: "",
   });
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
   const { data: session } = useSession();
   const { user } = session ?? {};
 
@@ -31,13 +34,19 @@ const SuccessPage = () => {
           }),
         });
 
+        if (response.ok) {
+        } else {
+          setErrorMessage(errorMessage);
+        }
+        setErrorMessage(null);
+
         const data = await response.json();
         console.log(data, "create gift data.");
       } catch (error) {
         console.log("Error creating gift:", error);
       }
     },
-    [giftData, user?.email, user?.name]
+    [errorMessage, giftData, user?.email, user?.name]
   );
 
   useEffect(() => {
@@ -51,7 +60,7 @@ const SuccessPage = () => {
         const userData = await response.json();
         const { user: fetchedUser } = userData;
 
-        createGift(fetchedUser.uuid);
+        await createGift(fetchedUser.uuid);
       } catch (error) {
         console.log("Error fetching user data:", error);
       }
@@ -64,10 +73,14 @@ const SuccessPage = () => {
   }, [createGift, giftData, user?.email]);
 
   return (
-    <div className="flex flex-col items-center justify-around h-screen">
+    <div className="flex flex-col items-center justify-around h-screen font-sans">
+      {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
+
       <div className="flex items-end">
-        <Image src="/images/logo.png" alt="logo" width={80} height={80} />
-        <h1 className="text-4xl font-bold text-gray-800 mb-4">Kadode</h1>
+        <Image src="/images/logo.png" alt="logo" width={50} height={50} />
+        <h1 className="text-4xl font-bold text-gray-800 mb-3 ml-4 font-sans">
+          kadode
+        </h1>
       </div>
       <div className="space-y-5">
         <div className="relative">

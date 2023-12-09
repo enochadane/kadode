@@ -1,8 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import ContinueButton from "@/components/form/ContinueButton";
 import Image from "next/image";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
+
+import ContinueButton from "@/components/form/ContinueButton";
 import { useFormContext } from "@/context/FormContext";
 import ErrorMessage from "../ErrorMessage";
 
@@ -11,12 +14,11 @@ interface MessageFormProps {
 }
 
 const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
-  const { budget, receiverInfo, personalMessage } = useFormContext();
+  const { budget, receiverInfo, setPersonalMessage } = useFormContext();
   const [amount, setAmount] = useState(budget);
   const [priceId, setPriceId] = useState("");
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const { setPersonalMessage } = useFormContext();
 
   const formatAmount = (value: number) =>
     value.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -81,18 +83,16 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
 
       <h2 className="text-xl font-semibold mb-4">Personal Message</h2>
 
-      <label className="block mb-2">
-        Message to the recepient
-        <textarea
-          className="border border-gray-300 p-2 w-full"
-          value={message}
-          onChange={(e) => {
-            setMessage(e.target.value);
-          }}
-          rows={4}
-        ></textarea>
+      <label className="block mb-2 space-y-2">
+        <p>Message to the recipient</p>
       </label>
-
+      <ReactQuill
+        placeholder="Your message"
+        onChange={(content) => setMessage(content)}
+        style={{
+          fontSize: '32px'
+        }}
+      />
       <hr className="my-4" />
 
       <div>
