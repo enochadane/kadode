@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useSession } from "next-auth/react";
 import ErrorMessage from "@/components/ErrorMessage";
+import Loading from "@/app/loading";
 
 const SuccessPage = () => {
   const [giftData, setGiftData] = useState({
@@ -15,6 +16,7 @@ const SuccessPage = () => {
     message: "",
   });
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const { data: session } = useSession();
   const { user } = session ?? {};
@@ -35,18 +37,19 @@ const SuccessPage = () => {
         });
 
         if (response.ok) {
-        } else {
-          setErrorMessage(errorMessage);
+          setIsLoading(false);
         }
-        setErrorMessage(null);
 
         const data = await response.json();
         console.log(data, "create gift data.");
-      } catch (error) {
+      } catch (error: any) {
         console.log("Error creating gift:", error);
+        // setErrorMessage(error.message as string);
+        setIsLoading(false);
+        throw new Error(error);
       }
     },
-    [errorMessage, giftData, user?.email, user?.name]
+    [giftData, user?.email, user?.name]
   );
 
   useEffect(() => {
@@ -61,8 +64,11 @@ const SuccessPage = () => {
         const { user: fetchedUser } = userData;
 
         await createGift(fetchedUser.uuid);
-      } catch (error) {
+      } catch (error: any) {
         console.log("Error fetching user data:", error);
+        // setErrorMessage(error.message as string)
+        setIsLoading(false);
+        throw new Error(error);
       }
     };
 
@@ -72,7 +78,7 @@ const SuccessPage = () => {
     }
   }, [createGift, giftData, user?.email]);
 
-  return (
+  return !isLoading ? (
     <div className="flex flex-col items-center justify-around h-screen font-sans">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
@@ -113,11 +119,13 @@ const SuccessPage = () => {
       </div>
       <Link
         href="/"
-        className="bg-blue-800 text-white font-semibold py-2 px-8 rounded-full"
+        className="bg-blue-800 text-white text-xl font-semibold py-3 px-8 rounded-full"
       >
         Send another Gift
       </Link>
     </div>
+  ) : (
+    <Loading />
   );
 };
 
