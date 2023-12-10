@@ -25,7 +25,7 @@ const Tiptap = ({ message, onChange }: TiptapProps) => {
     editorProps: {
       attributes: {
         class:
-          "border rounded-lg min-h-[150px] ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          "border rounded-lg min-h-[150px] ring-offset-2 focus:border-none",
       },
     },
     onUpdate({ editor }) {
