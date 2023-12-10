@@ -5,10 +5,18 @@ import React from "react";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 
-import GiftForm from "@/components/form/GiftForm";
 import BudgetForm from "@/components/form/BudgetForm";
 import MessageForm from "@/components/form/MessageForm";
 import { GiftPageProps } from "@/types/form";
+
+import dynamic from "next/dynamic";
+
+const GiftForm = dynamic(
+  () => {
+    return import("@/components/form/GiftForm");
+  },
+  { ssr: false }
+);
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!

@@ -2,12 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
 
 import ContinueButton from "@/components/form/ContinueButton";
 import { useFormContext } from "@/context/FormContext";
 import ErrorMessage from "../ErrorMessage";
+import Tiptap from "./Tiptap";
 
 interface MessageFormProps {
   onSubmit: Function;
@@ -44,6 +43,10 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
 
     createPrice();
   }, [total]);
+
+  const handleChange = (richText: string) => {
+    setMessage(richText);
+  };
 
   const handleContinue = async () => {
     if (!message) {
@@ -86,13 +89,7 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
       <label className="block mb-2 space-y-2">
         <p>Message to the recipient</p>
       </label>
-      <ReactQuill
-        placeholder="Your message"
-        onChange={(content) => setMessage(content)}
-        style={{
-          fontSize: '32px'
-        }}
-      />
+      <Tiptap message={message} onChange={handleChange} />
       <hr className="my-4" />
 
       <div>
