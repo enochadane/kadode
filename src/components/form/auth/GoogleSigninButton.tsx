@@ -11,6 +11,7 @@ export function GoogleSignInButton() {
   return (
     <button
       onClick={handleClick}
+      type="button"
       className="w-full flex items-center font-semibold justify-center h-12 px-6 mt-4 text-l transition-colors duration-300 bg-white border-2 rounded-full focus:shadow-outline hover:bg-slate-200"
     >
       <Image

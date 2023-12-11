@@ -10,9 +10,9 @@ import UserRepository from "@/repositories/user";
 export const options: NextAuthOptions = {
   providers: [
     CredentialsProvider({
-      name: "Sign in",
+      name: "Credentials",
       credentials: {
-        username: { label: "Username", type: "text", placeholder: "jsmith" },
+        email: { label: "Email", type: "text" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials, req) {
@@ -62,7 +62,6 @@ export const options: NextAuthOptions = {
           await UserRepository.create({
             email: user.email,
           });
-
         }
       } catch (error) {
         console.log("Error when creating a google user", error);
@@ -90,5 +89,11 @@ export const options: NextAuthOptions = {
       console.log(user, "jwt callback called");
       return token;
     },
+  },
+  secret: process.env.NEXTAUTH_SECRET,
+  pages: {
+    signIn: "/signin",
+    newUser: "/signup",
+    error: undefined,
   },
 };

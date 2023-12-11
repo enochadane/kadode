@@ -26,7 +26,7 @@ function HomePage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col justify-start w-full p-8 md:p-24 font-sans">
+    <main className="flex min-h-screen flex-col justify-start w-full p-8 md:p-24 font-sans bg-white border border-red-900">
       <FormProvider>
         <div className="flex items-center justify-center mb-2">
           <Image src="/images/logo.png" alt="logo" width={50} height={50} />

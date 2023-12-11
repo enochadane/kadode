@@ -96,7 +96,7 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center font-sans">
+    <div className="flex flex-col min-h-screen items-center justify-center font-sans bg-white">
       <div className="flex items-center justify-center mb-2">
         <Image src="/images/logo.png" alt="logo" width={50} height={50} />
         <h1 className="text-3xl font-bold text-gray-800 ml-2">kadode</h1>
