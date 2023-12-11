@@ -45,53 +45,55 @@ const BudgetForm: React.FC<BudgetFormProps> = ({ onSubmit }) => {
   };
 
   return (
-    <div className="p-4 text-gray-800">
+    <div className="flex flex-col justify-between p-4 min-h-[70vh]">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
-      <h2 className="text-xl font-semibold mb-4">What's your budget?</h2>
+      <div>
+        <h2 className="text-2xl font-semibold mb-4">What's your budget?</h2>
 
-      <div className="">
-        <div className="grid grid-cols-2 gap-4">
-          {["5", "10", "25", "50"].map((budgetOption) => (
-            <button
-              key={budgetOption}
-              className={`border border-gray-300 px-4 py-8 text-center font-bold text-3xl text-gray-600 rounded-md ${
-                selectedBudget === budgetOption
-                  ? "bg-blue-50 border-blue-800"
-                  : ""
-              }`}
-              onClick={() => setselectedBudget(budgetOption)}
-            >
-              ${budgetOption}
-            </button>
-          ))}
-        </div>
-
-        {selectedBudget === "custom" ? (
-          <div className="py-4">
-            <label className="block mb-2 space-y-2">
-              <p>Enter Custom Budget</p>
-              <input
-                type="text"
-                defaultValue={customBudget}
-                placeholder="ex: 15"
-                onChange={(e) => {
-                  setCustomBudget(e.target.value);
-                }}
-                className="border border-gray-300 block p-2 w-full rounded-lg"
-              />
-            </label>
+        <div className="">
+          <div className="grid grid-cols-2 gap-4">
+            {["5", "10", "25", "50"].map((budgetOption) => (
+              <button
+                key={budgetOption}
+                className={`border px-4 py-8 text-center font-bold text-3xl rounded-md ${
+                  selectedBudget === budgetOption
+                    ? "bg-blue-50 border-primary"
+                    : "border-gray-300"
+                }`}
+                onClick={() => setselectedBudget(budgetOption)}
+              >
+                ${budgetOption}
+              </button>
+            ))}
           </div>
-        ) : (
-          <button
-            className={`w-full mt-4 border border-gray-300 px-4 py-8 text-center font-bold text-2xl text-gray-600 rounded-md ${
-              selectedBudget === "custom" ? "bg-blue-50 border-blue-800" : ""
-            }`}
-            onClick={() => setselectedBudget("custom")}
-          >
-            Custom
-          </button>
-        )}
+
+          {selectedBudget === "custom" ? (
+            <div className="py-4">
+              <label className="block mb-2 space-y-2">
+                <p>Enter Custom Budget</p>
+                <input
+                  type="text"
+                  defaultValue={customBudget}
+                  placeholder="ex: 15"
+                  onChange={(e) => {
+                    setCustomBudget(e.target.value);
+                  }}
+                  className="border border-gray-300 block p-2 w-full rounded-lg"
+                />
+              </label>
+            </div>
+          ) : (
+            <button
+              className={`w-full mt-4 border border-gray-300 px-4 py-8 text-center font-bold text-2xl rounded-md ${
+                selectedBudget === "custom" ? "bg-blue-50 border-primary" : ""
+              }`}
+              onClick={() => setselectedBudget("custom")}
+            >
+              Custom
+            </button>
+          )}
+        </div>
       </div>
 
       <ContinueButton onClick={handleContinue} text="Continue" />

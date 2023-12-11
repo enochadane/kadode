@@ -119,7 +119,7 @@ const SuccessPage = () => {
       </div>
       <Link
         href="/"
-        className="bg-blue-800 text-white text-xl font-semibold py-3 px-8 rounded-full"
+        className="bg-primary text-white text-xl font-semibold py-3 px-8 rounded-full"
       >
         Send another Gift
       </Link>

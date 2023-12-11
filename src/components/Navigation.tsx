@@ -9,20 +9,16 @@ const Navigation: React.FC<NavigationProps> = ({
   const totalPages = 4;
 
   return (
-    <div className="flex w-full px-4 mx-auto justify-between md:max-w-md">
+    <div className="flex w-full px-4 mt-2 mx-auto justify-between md:max-w-md">
       {[...Array(totalPages)].map((_, index) => (
-        <button
+        <div
           key={index}
-          onClick={() => {
-            // onPageChange(index);
-          }}
-        >
-          <p
-            className={index <= activePage ? "text-blue-800" : "text-gray-400"}
-          >
-            {index + 1 === activePage ? "————" : "————"}
-          </p>
-        </button>
+          className={
+            index <= activePage
+              ? "w-14 border-solid border-y-[1px] border-primary"
+              : "w-14 border-solid border-y-[1px] border-gray-300"
+          }
+        />
       ))}
     </div>
   );

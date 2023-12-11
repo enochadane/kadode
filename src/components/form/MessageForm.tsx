@@ -84,7 +84,7 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
     <div className="p-4">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
-      <h2 className="text-xl font-semibold mb-4">Personal Message</h2>
+      <h2 className="text-2xl font-semibold mb-4">Personal Message</h2>
 
       <label className="block mb-2 space-y-2">
         <p>Message to the recipient</p>

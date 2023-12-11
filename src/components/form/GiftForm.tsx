@@ -36,7 +36,7 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
     <div className="p-4">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
-      <h2 className="text-xl font-semibold mb-4">Who's the gift for?</h2>
+      <h2 className="text-2xl font-semibold mb-4">Who's the gift for?</h2>
 
       <div className="text-gray-800 space-y-4">
         <label className="block mb-2 space-y-2">
