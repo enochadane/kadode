@@ -79,7 +79,7 @@ const SuccessPage = () => {
   }, [createGift, giftData, user?.email]);
 
   return !isLoading ? (
-    <div className="flex flex-col items-center justify-around h-screen font-sans">
+    <div className="flex flex-col items-center justify-around px-4 h-screen font-sans">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
       <div className="flex items-end">
@@ -119,7 +119,7 @@ const SuccessPage = () => {
       </div>
       <Link
         href="/"
-        className="bg-primary text-white text-xl font-semibold py-3 px-8 rounded-full"
+        className="w-9/12 md:w-3/12 text-center px-4 bg-primary text-white text-lg py-2 rounded-full"
       >
         Send another Gift
       </Link>
