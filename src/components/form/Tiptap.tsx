@@ -24,8 +24,7 @@ const Tiptap = ({ message, onChange }: TiptapProps) => {
     content: message,
     editorProps: {
       attributes: {
-        class:
-          "border rounded-lg min-h-[150px] ring-offset-2 focus:border-none",
+        class: "border rounded-lg min-h-[150px] focus:outline-none p-2",
       },
     },
     onUpdate({ editor }) {
@@ -34,7 +33,7 @@ const Tiptap = ({ message, onChange }: TiptapProps) => {
   });
 
   return (
-    <div className="flex flex-col justify-stretch min-h-[250px]">
+    <div className="flex flex-col justify-stretch">
       <EditorContent editor={editor} />
       <Toolbar editor={editor} />
     </div>

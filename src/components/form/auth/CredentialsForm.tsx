@@ -22,7 +22,7 @@ export default function SignInUp({
   const { data: session } = useSession();
 
   useEffect(() => {
-    if (!session) {
+    if (session) {
       router.push("/");
     }
   }, [router, session]);
@@ -96,10 +96,15 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center">
-      <Image src="/images/logo.png" alt="logo" width={80} height={80} />
+    <div className="flex flex-col min-h-screen items-center justify-center font-sans">
+      <div className="flex items-center justify-center mb-2">
+        <Image src="/images/logo.png" alt="logo" width={50} height={50} />
+        <h1 className="text-3xl font-bold text-gray-800 ml-2">kadode</h1>
+      </div>
+
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
-      <div className="max-w-md w-full p-6 bg-white rounded-md">
+
+      <div className="max-w-md w-full p-6 bg-white rounded-md font-sans">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-semibold mb-4">
             {isSignup ? "Create Account" : "Sign in"}
@@ -129,7 +134,7 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
             onChange={(e) => {
               setEmail(e.target.value);
             }}
-            className="border border-gray-300 p-2 w-full rounded-lg"
+            className="border border-gray-300 p-2 w-full rounded-lg focus:outline-none"
             required
           />
         </div>
@@ -149,7 +154,7 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
             onChange={(e) => {
               setPassword(e.target.value);
             }}
-            className="border border-gray-300 p-2 w-full rounded-lg"
+            className="border border-gray-300 p-2 w-full rounded-lg focus:outline-none"
             required
           />
         </div>
@@ -170,7 +175,7 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
               onChange={(e) => {
                 setConfirmPassword(e.target.value);
               }}
-              className="border border-gray-300 p-2 w-full rounded-lg"
+              className="border border-gray-300 p-2 w-full rounded-lg focus:outline-none"
               required
             />
           </div>

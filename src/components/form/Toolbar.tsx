@@ -22,7 +22,7 @@ const Toolbar = ({ editor }: ToolbarProps) => {
   }
 
   return (
-    <div className="border bg-transparent rounded-lg">
+    <div className="bg-transparent text-gray-700">
       <Toggle
         size="sm"
         pressed={editor.isActive("heading")}

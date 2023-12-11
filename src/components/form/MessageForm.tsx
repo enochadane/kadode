@@ -92,21 +92,21 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
       <Tiptap message={message} onChange={handleChange} />
       <hr className="my-4" />
 
-      <div>
-        Order Details
+      <div className="text-black">
+        <p className="pb-3">Order Details</p>
         <div className="border rounded-lg">
           <div className="flex items-center py-2 px-4">
             <div className="border p-2 rounded">
               <Image
                 src="/images/logo.png"
                 alt="image"
-                width={20}
-                height={20}
+                width={30}
+                height={30}
               />
             </div>
             <div className="ml-4">
-              <p className="text-sm">Amazon Gift Card</p>
-              <span className="text-sm">
+              <p className="text-lg">Amazon Gift Card</p>
+              <span className="text-lg font-light">
                 {formatAmount(parseInt(amount, 10))}
               </span>
             </div>
