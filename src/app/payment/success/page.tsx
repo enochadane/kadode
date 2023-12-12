@@ -45,7 +45,7 @@ const SuccessPage = () => {
       } catch (error: any) {
         console.log("Error creating gift:", error);
         setIsLoading(false);
-        setErrorMessage(error.message)
+        setErrorMessage(error.message);
         throw new Error("Error sending gift.");
       }
     },
@@ -82,11 +82,11 @@ const SuccessPage = () => {
     throw new Error(errorMessage);
   }
 
-  return !isLoading ? (
-    <div className="flex flex-col items-center justify-around px-4 h-screen font-sans bg-white">
+  return !false ? (
+    <div className="flex flex-col items-center justify-around px-4 h-screen font-sans bg-white border">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
-      <div className="flex items-end">
+      <div className="flex">
         <Image
           src="/images/logo_with_text.png"
           alt="logo"
@@ -94,41 +94,40 @@ const SuccessPage = () => {
           height={150}
         />
       </div>
-      <div className="space-y-5">
-        <div className="relative">
-          <Image src="/images/gift.png" alt="logo" width={200} height={200} />
-          <div className="absolute right-12 bottom-2 flex items-end">
-            <div className="flex-grow h-[68px] w-[68px] bg-gradient-to-t from-white to-white rounded-full"></div>
-          </div>
-          <div className="flex items-center justify-center w-[52px] h-[52px] bg-green-600 rounded-full absolute right-14 bottom-4">
-            <svg
-              className="w-10 h-10 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="3"
-                d="M5 13l4 4L19 7"
-              ></path>
-            </svg>
-          </div>
+      <div className="relative w-[180px]">
+        <Image src="/images/gift.png" alt="logo" width={180} height={180} />
+        <div className="absolute -right-1 bottom-2 flex items-end">
+          <div className="flex-grow h-[68px] w-[68px] bg-gradient-to-t from-white to-white rounded-full"></div>
         </div>
+        <div className="flex items-center justify-center w-[52px] h-[52px] bg-green-600 rounded-full absolute right-1 bottom-4">
+          <svg
+            className="w-10 h-10 text-white"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="3"
+              d="M5 13l4 4L19 7"
+            ></path>
+          </svg>
+        </div>
+      </div>
+      <div className="space-y-5 text-center">
         <div className="text-gray-800 font-bold text-2xl">
           <p>Your gift to {giftData.receiverName}</p>
           <p className="">has been sent!</p>
         </div>
         <p>Receiver {giftData.receiverEmail}</p>
       </div>
-      <Link
-        href="/"
-        className="w-9/12 md:w-3/12 text-center px-4 bg-primary text-white text-lg py-2 rounded-full"
-      >
-        Send another Gift
-      </Link>
+      <div className="w-9/12 md:w-3/12 text-center px-4 bg-primary text-white text-lg py-2 rounded-full">
+        <Link href="/" className="">
+          Send another Gift
+        </Link>
+      </div>
     </div>
   ) : (
     <Loading />

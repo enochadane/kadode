@@ -74,15 +74,14 @@ export const generateEmailTemplate = ({
         .button {
           display: inline-block;
           padding: 0px 30px;
-          background-color: #1e40af;
+          background-color: #543FD3;
           border-radius: 30px;
           margin-top: 20px;
         }
 
         .button-text {
           color: #ffffff;
-          font-weight: bold;
-          font-size: 18px;
+          font-size: 14px;
           text-decoration: none;
         }
 
