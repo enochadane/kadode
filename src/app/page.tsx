@@ -29,8 +29,12 @@ function HomePage() {
     <main className="flex min-h-screen flex-col justify-start w-full py-8 px-4 border md:p-24 font-sans bg-white">
       <FormProvider>
         <div className="flex items-center justify-center mb-2">
-          <Image src="/images/logo.png" alt="logo" width={38} height={38} />
-          <h1 className="text-3xl font-bold text-gray-800 ml-2">kadode</h1>
+          <Image
+            src="/images/logo_with_text.png"
+            alt="logo"
+            width={150}
+            height={150}
+          />
         </div>
         <div className="flex justify-center">
           <Navigation activePage={activePage} onPageChange={changePage} />

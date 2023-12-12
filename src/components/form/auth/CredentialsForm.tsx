@@ -100,8 +100,7 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
   return (
     <div className="flex flex-col min-h-screen items-center justify-center font-sans bg-white">
       <div className="flex items-center justify-center mb-2">
-        <Image src="/images/logo.png" alt="logo" width={38} height={38} />
-        <h1 className="text-3xl font-bold text-gray-800 ml-2">kadode</h1>
+        <Image src="/images/logo_with_text.png" alt="logo" width={150} height={150} />
       </div>
 
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}

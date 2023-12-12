@@ -44,9 +44,9 @@ const SuccessPage = () => {
         console.log(data, "create gift data.");
       } catch (error: any) {
         console.log("Error creating gift:", error);
-        // setErrorMessage(error.message as string);
         setIsLoading(false);
-        throw new Error(error);
+        setErrorMessage(error.message)
+        throw new Error("Error sending gift.");
       }
     },
     [giftData, user?.email, user?.name]
@@ -66,9 +66,9 @@ const SuccessPage = () => {
         await createGift(fetchedUser.uuid);
       } catch (error: any) {
         console.log("Error fetching user data:", error);
-        // setErrorMessage(error.message as string)
         setIsLoading(false);
-        throw new Error(error);
+        setErrorMessage(error.message as string);
+        throw new Error("Error fetching user data.");
       }
     };
 
@@ -78,15 +78,21 @@ const SuccessPage = () => {
     }
   }, [createGift, giftData, user?.email]);
 
+  if (errorMessage) {
+    throw new Error(errorMessage);
+  }
+
   return !isLoading ? (
-    <div className="flex flex-col items-center justify-around px-4 h-screen font-sans">
+    <div className="flex flex-col items-center justify-around px-4 h-screen font-sans bg-white">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
       <div className="flex items-end">
-        <Image src="/images/logo.png" alt="logo" width={50} height={50} />
-        <h1 className="text-4xl font-bold text-gray-800 mb-3 ml-4 font-sans">
-          kadode
-        </h1>
+        <Image
+          src="/images/logo_with_text.png"
+          alt="logo"
+          width={150}
+          height={150}
+        />
       </div>
       <div className="space-y-5">
         <div className="relative">

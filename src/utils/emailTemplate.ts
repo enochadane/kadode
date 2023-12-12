@@ -33,7 +33,7 @@ export const generateEmailTemplate = ({
         }
 
         .blue-container {
-          background-color: #1e40af;
+          background-color: #543FD3;
           padding: 2% 15%;
           border-radius: 5px;
           margin: 20px 0;
