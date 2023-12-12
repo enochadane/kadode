@@ -90,7 +90,9 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
       const data = await response.json();
       console.log(data, "user created.");
       onSuccess();
-    } catch (error) {}
+    } catch (error) {
+      console.log("Error creating user: ", error);
+    }
 
     setErrorMessage(null);
   };
@@ -120,15 +122,15 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
         </div>
         <div className="mb-4">
           <label
-            htmlFor="username"
+            htmlFor="email"
             className="block text-gray-700 text-sm font-bold mb-2"
           >
             Email address
           </label>
           <input
             type="text"
-            id="username"
-            name="username"
+            id="email"
+            name="email"
             defaultValue={email}
             placeholder="Enter your email address"
             onChange={(e) => {
@@ -189,7 +191,7 @@ const CredentialsForm = ({ isSignup, onSuccess }: CredentialsFormProps) => {
           text={isSignup ? "Sign up" : "Sign in"}
           onClick={isSignup ? handleCredentialsSignUp : handleCredentialsSignIn}
         />
-        <GoogleSignInButton />
+        <GoogleSignInButton isSignup={isSignup} />
       </div>
     </div>
   );

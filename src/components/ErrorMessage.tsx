@@ -4,7 +4,7 @@ type Props = {};
 
 const ErrorMessage = ({ errorMessage }: { errorMessage: string }) => {
   return (
-    <div className="bg-red-500 text-white p-2 mt-5 mb-4 rounded-md">
+    <div className="max-w-md w-full text-red-500 text-center p-2 mt-5 mb-4 rounded-sm">
       {errorMessage}
     </div>
   );

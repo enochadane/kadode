@@ -3,7 +3,11 @@
 import Image from "next/image";
 import { signIn } from "next-auth/react";
 
-export function GoogleSignInButton() {
+interface GoogleButtonProps {
+  isSignup?: boolean;
+}
+
+export function GoogleSignInButton({ isSignup }: GoogleButtonProps) {
   const handleClick = () => {
     signIn("google");
   };
@@ -20,7 +24,9 @@ export function GoogleSignInButton() {
         width={20}
         height={20}
       />
-      <span className="ml-4">Continue with Google</span>
+      <span className="ml-4">
+        {isSignup ? "Sign Up with Google" : "Sign In with Google"}
+      </span>
     </button>
   );
 }
