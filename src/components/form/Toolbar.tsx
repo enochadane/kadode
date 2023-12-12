@@ -4,7 +4,8 @@ import React from "react";
 import {
   Bold,
   Italic,
-  Heading2,
+  Quote,
+  Underline,
   Strikethrough,
   List,
   ListOrdered,
@@ -25,15 +26,6 @@ const Toolbar = ({ editor }: ToolbarProps) => {
     <div className="bg-transparent text-gray-700">
       <Toggle
         size="sm"
-        pressed={editor.isActive("heading")}
-        onPressedChange={() =>
-          editor.chain().focus().toggleHeading({ level: 2 }).run()
-        }
-      >
-        <Heading2 className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
         pressed={editor.isActive("bold")}
         onPressedChange={() => editor.chain().focus().toggleBold().run()}
       >
@@ -45,6 +37,20 @@ const Toolbar = ({ editor }: ToolbarProps) => {
         onPressedChange={() => editor.chain().focus().toggleItalic().run()}
       >
         <Italic className="h-4 w-4" />
+      </Toggle>
+      <Toggle
+        size="sm"
+        pressed={editor.isActive("underline")}
+        onPressedChange={() => editor.chain().focus().toggleUnderline().run()}
+      >
+        <Underline className="h-4 w-4" />
+      </Toggle>
+      <Toggle
+        size="sm"
+        pressed={editor.isActive("blockquote")}
+        onPressedChange={() => editor.chain().focus().toggleBlockquote().run()}
+      >
+        <Quote className="h-4 w-4" />
       </Toggle>
       <Toggle
         size="sm"

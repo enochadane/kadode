@@ -3,6 +3,8 @@
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Heading from "@tiptap/extension-heading";
+import Underline from "@tiptap/extension-underline";
+import BlockQuote from "@tiptap/extension-blockquote";
 import Toolbar from "@/components/form/Toolbar";
 
 interface TiptapProps {
@@ -20,6 +22,12 @@ const Tiptap = ({ message, onChange }: TiptapProps) => {
         },
         levels: [2],
       }),
+      Underline.configure(),
+      BlockQuote.configure({
+        HTMLAttributes: {
+          class: "ml-4",
+        },
+      }),
     ],
     content: message,
     editorProps: {
@@ -29,6 +37,7 @@ const Tiptap = ({ message, onChange }: TiptapProps) => {
     },
     onUpdate({ editor }) {
       onChange(editor.getHTML());
+      console.log(editor.getHTML());
     },
   });
 
