@@ -82,7 +82,7 @@ const SuccessPage = () => {
     throw new Error(errorMessage);
   }
 
-  return !false ? (
+  return !isLoading ? (
     <div className="flex flex-col items-center justify-around px-4 h-screen font-sans bg-white border">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
