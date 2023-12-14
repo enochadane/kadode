@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useSession } from "next-auth/react";
 import ErrorMessage from "@/components/ErrorMessage";
 import Loading from "@/app/loading";
+import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
 
 const SuccessPage = () => {
   const [giftData, setGiftData] = useState({
@@ -59,9 +60,7 @@ const SuccessPage = () => {
     }
     const fetchUserInfo = async () => {
       try {
-        const response = await fetch(`/api/users?email=${user?.email}`);
-        const userData = await response.json();
-        const { user: fetchedUser } = userData;
+        const fetchedUser = await fetchUserByEmail(user?.email as string);
 
         await createGift(fetchedUser.uuid);
       } catch (error: any) {
