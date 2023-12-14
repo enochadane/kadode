@@ -7,12 +7,14 @@ import SearchBar from "./SearchBar";
 
 interface ContactOverlayProps {
   contacts: Contact[];
+  selectedContacts: string[];
   onClose: () => void;
   onContactSelect: (id: string) => void;
 }
 
 const ContactOverlay: React.FC<ContactOverlayProps> = ({
   contacts,
+  selectedContacts,
   onClose,
   onContactSelect,
 }) => {
@@ -31,9 +33,10 @@ const ContactOverlay: React.FC<ContactOverlayProps> = ({
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
-      <hr className="mt-4"/>
+      <hr className="mt-4" />
       <ContactList
         contacts={filteredContacts}
+        selectedContacts={selectedContacts}
         onContactSelect={onContactSelect}
       />
     </div>

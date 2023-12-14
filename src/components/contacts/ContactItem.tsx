@@ -5,10 +5,16 @@ import React from "react";
 
 interface ContactItemProps {
   contact: Contact;
+  selectedContacts: string[];
   onContactSelect: Function;
 }
 
-const ContactItem = ({ contact, onContactSelect }: ContactItemProps) => {
+const ContactItem = ({
+  contact,
+  selectedContacts,
+  onContactSelect,
+}: ContactItemProps) => {
+  const isChecked = selectedContacts.includes(contact.uuid);
   return (
     <div
       key={contact.uuid}
@@ -21,7 +27,11 @@ const ContactItem = ({ contact, onContactSelect }: ContactItemProps) => {
           </div>
           <div>{`${contact.firstName} ${contact.lastName}`}</div>
         </div>
-        <input type="checkbox" onChange={() => onContactSelect(contact.uuid)} />
+        <input
+          type="checkbox"
+          checked={isChecked}
+          onChange={() => onContactSelect(contact.uuid)}
+        />
       </div>
     </div>
   );

@@ -50,7 +50,7 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
   const handleContactSelect = (contactUUID: string) => {
     setSelectedContacts((prevSelected) => {
       if (prevSelected.includes(contactUUID)) {
-        return prevSelected.filter((id) => id !== contactUUID);
+        return prevSelected.filter((uuid) => uuid !== contactUUID);
       } else {
         return [...prevSelected, contactUUID];
       }
@@ -82,6 +82,7 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
       {showContactOverlay && (
         <ContactOverlay
           contacts={contacts}
+          selectedContacts={selectedContacts}
           onClose={() => setShowContactOverlay(false)}
           onContactSelect={handleContactSelect}
         />
@@ -94,7 +95,11 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
             <input
               type="text"
               className="border-gray-300 outline-none"
-              value={name}
+              value={
+                selectedContacts.length > 0
+                  ? `${selectedContacts.length} contacts selected`
+                  : name
+              }
               placeholder="Enter name"
               onChange={(e) => {
                 setName(e.target.value);
@@ -114,7 +119,11 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
           <input
             type="text"
             className="border border-gray-300 p-2 w-full outline-none rounded-lg"
-            value={email}
+            value={
+              selectedContacts.length > 0
+                ? `${selectedContacts.length} contacts selected`
+                : email
+            }
             placeholder="Enter receiver email"
             onChange={(e) => {
               setEmail(e.target.value);

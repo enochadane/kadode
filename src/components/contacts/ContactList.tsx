@@ -6,11 +6,13 @@ import ContactItem from "./ContactItem";
 
 interface ContactListProps {
   contacts: Contact[];
+  selectedContacts: string[];
   onContactSelect: (uuid: string) => void;
 }
 
 const ContactList: React.FC<ContactListProps> = ({
   contacts,
+  selectedContacts,
   onContactSelect,
 }) => {
   return (
@@ -19,6 +21,7 @@ const ContactList: React.FC<ContactListProps> = ({
         <ContactItem
           key={contact.uuid}
           contact={contact}
+          selectedContacts={selectedContacts}
           onContactSelect={onContactSelect}
         />
       ))}
