@@ -1,10 +1,15 @@
 "use client";
 
 /* eslint-disable react/no-unescaped-entities */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { Contact } from "lucide-react";
+import { useSession } from "next-auth/react";
+
 import ContinueButton from "@/components/form/ContinueButton";
 import { useFormContext } from "@/context/FormContext";
 import ErrorMessage from "@/components/ErrorMessage";
+import ContactOverlay from "@/components/contacts/ContactOverlay";
+import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
 
 interface GiftFormProps {
   onSubmit: Function;
@@ -15,7 +20,42 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
   const [email, setEmail] = useState("");
   const [occasion, setOccasion] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [showContactOverlay, setShowContactOverlay] = useState(false);
+  const [contacts, setContacts] = useState([]);
+  const [selectedContacts, setSelectedContacts] = useState<string[]>([]);
   const { setReceiverInfo } = useFormContext();
+
+  const { data: session } = useSession();
+  const { user } = session ?? {};
+  useEffect(() => {
+    const fetchContacts = async () => {
+      try {
+        const fetchedUser = await fetchUserByEmail(user?.email as string);
+        const response = await fetch(`/api/contacts?uuid=${fetchedUser.uuid}`);
+        if (response.ok) {
+          const data = await response.json();
+          setContacts(data.contacts);
+        } else {
+          console.error("Failed to fetch contacts");
+        }
+      } catch (error: any) {
+        console.error("Error fetching contacts:", error);
+        throw new Error(error.message);
+      }
+    };
+
+    fetchContacts();
+  }, [user?.email]);
+
+  const handleContactSelect = (contactUUID: string) => {
+    setSelectedContacts((prevSelected) => {
+      if (prevSelected.includes(contactUUID)) {
+        return prevSelected.filter((id) => id !== contactUUID);
+      } else {
+        return [...prevSelected, contactUUID];
+      }
+    });
+  };
 
   const handleContinue = () => {
     if (!name || !email || !occasion) {
@@ -32,24 +72,42 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
 
     onSubmit();
   };
+
   return (
     <div className="p-4">
       {errorMessage && <ErrorMessage errorMessage={errorMessage} />}
 
       <h2 className="text-2xl font-semibold mb-4">Who's the gift for?</h2>
 
+      {showContactOverlay && (
+        <ContactOverlay
+          contacts={contacts}
+          onClose={() => setShowContactOverlay(false)}
+          onContactSelect={handleContactSelect}
+        />
+      )}
+
       <div className="text-gray-800 space-y-4">
         <label className="block mb-2 space-y-2">
           <p>Receiver name</p>
-          <input
-            type="text"
-            className="border border-gray-300 p-2 w-full outline-none rounded-lg"
-            value={name}
-            placeholder="Enter name"
-            onChange={(e) => {
-              setName(e.target.value);
-            }}
-          />
+          <div className="flex justify-between border rounded-lg w-full p-2">
+            <input
+              type="text"
+              className="border-gray-300 outline-none"
+              value={name}
+              placeholder="Enter name"
+              onChange={(e) => {
+                setName(e.target.value);
+              }}
+            />
+            <Contact
+              className="cursor-pointer"
+              color="gray"
+              onClick={() => {
+                setShowContactOverlay(true);
+              }}
+            />
+          </div>
         </label>
         <label className="block mb-2 space-y-2">
           <p>Receiver email</p>

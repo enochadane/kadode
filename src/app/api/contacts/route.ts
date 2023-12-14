@@ -13,3 +13,12 @@ export async function POST(request: Request) {
 
   return NextResponse.json({ message: "Contacts created successfully." });
 }
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const userUUID = searchParams.get("uuid");
+
+  const contacts = await ContactsRepository.getContacts(userUUID as string);
+
+  return NextResponse.json({ contacts });
+}

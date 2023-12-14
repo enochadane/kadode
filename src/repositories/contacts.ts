@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { v4 as uuidv4 } from "uuid";
 
 import { dbConnection } from "@/db";
@@ -27,6 +28,19 @@ class ContactsRepository {
     }));
 
     await contactsRepository.db.insert(contacts).values(transformedContacts);
+  }
+
+  static async getContacts(
+    userUUID: string
+  ): Promise<Partial<Contact[]> | any> {
+    const contactsRepository = new ContactsRepository();
+
+    const userContacts = await contactsRepository.db
+      .select()
+      .from(contacts)
+      .where(eq(contacts.userUUID, userUUID));
+
+    return userContacts;
   }
 }
 
