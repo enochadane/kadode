@@ -6,6 +6,7 @@ import { users } from "@/db/models/users";
 
 export const contacts = pgTable("contacts", {
   uuid: varchar("uuid", { length: 256 }).primaryKey(),
+  userUUID: varchar("userUUID", { length: 256 }).references(() => users.uuid),
   firstName: text("firstName").notNull(),
   lastName: text("lastName").notNull(),
   email: text("email").notNull().unique(),

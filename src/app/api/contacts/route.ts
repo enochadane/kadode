@@ -1,0 +1,15 @@
+import { NextResponse } from "next/server";
+
+import { insertContactsSchema } from "@/db/models/contacts";
+import ContactsRepository from "@/repositories/contacts";
+import { Contact } from "@/types/contact";
+
+export async function POST(request: Request) {
+  const { contacts, userUUID } = await request.json();
+  contacts.map((contact: Partial<Contact>) => {
+    insertContactsSchema.parse(contact);
+  });
+  await ContactsRepository.createContacts(contacts, userUUID);
+
+  return NextResponse.json({ message: "Contacts created successfully." });
+}

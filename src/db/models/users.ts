@@ -12,7 +12,7 @@ import { gifts } from "@/db/models/gifts";
 export const users = pgTable("users", {
   uuid: varchar("uuid", { length: 256 }).primaryKey(),
   email: text("email").notNull().unique(),
-  password: text("password").notNull(),
+  password: text("password"),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
   updatedAt: timestamp("updatedAt").notNull().defaultNow(),
 });

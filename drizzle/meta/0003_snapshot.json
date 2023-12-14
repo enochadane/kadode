@@ -1,5 +1,5 @@
 {
-  "id": "f546e10f-aa10-4fd3-910a-62f56734c701",
+  "id": "18963a07-b212-4630-9c9a-1877d04a91e4",
   "prevId": "11dedefe-56bc-45a4-980b-ceae2ffa3537",
   "version": "5",
   "dialect": "pg",
@@ -13,6 +13,12 @@
           "type": "varchar(256)",
           "primaryKey": true,
           "notNull": true
+        },
+        "userUUID": {
+          "name": "userUUID",
+          "type": "varchar(256)",
+          "primaryKey": false,
+          "notNull": false
         },
         "firstName": {
           "name": "firstName",
@@ -48,7 +54,21 @@
         }
       },
       "indexes": {},
-      "foreignKeys": {},
+      "foreignKeys": {
+        "contacts_userUUID_users_uuid_fk": {
+          "name": "contacts_userUUID_users_uuid_fk",
+          "tableFrom": "contacts",
+          "tableTo": "users",
+          "columnsFrom": [
+            "userUUID"
+          ],
+          "columnsTo": [
+            "uuid"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "contacts_email_unique": {
@@ -160,7 +180,7 @@
           "name": "password",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "createdAt": {
           "name": "createdAt",
