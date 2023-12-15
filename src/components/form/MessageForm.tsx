@@ -27,22 +27,22 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
   const surcharge = parseInt(subtotal, 10) * surchargeRate;
   const total = parseInt(subtotal, 10) + surcharge;
 
-  useEffect(() => {
-    const createPrice = async () => {
-      const response = await fetch("/api/create-price", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ total }),
-      });
+  // useEffect(() => {
+  //   const createPrice = async () => {
+  //     const response = await fetch("/api/create-price", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({ total }),
+  //     });
 
-      const data = await response.json();
-      setPriceId(data.priceId);
-    };
+  //     const data = await response.json();
+  //     setPriceId(data.priceId);
+  //   };
 
-    createPrice();
-  }, [total]);
+  //   createPrice();
+  // }, [total]);
 
   const handleChange = (richText: string) => {
     setMessage(richText);
@@ -58,24 +58,26 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
 
     setPersonalMessage(message);
 
-    localStorage.setItem(
-      "giftData",
-      JSON.stringify({
-        receiverInfo,
-        amount,
-        message,
-      })
-    );
+    // localStorage.setItem(
+    //   "giftData",
+    //   JSON.stringify({
+    //     receiverInfo,
+    //     amount,
+    //     message,
+    //   })
+    // );
 
-    const response = await fetch("/api/payment", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ priceId }),
-    });
-    const data = await response.json();
-    window.location.assign(data);
+    // const response = await fetch("/api/payment", {
+    //   method: "POST",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //   },
+    //   body: JSON.stringify({ priceId }),
+    // });
+    // const data = await response.json();
+    // window.location.assign(data);
+
+    onSubmit();
   };
 
   return (
@@ -125,7 +127,7 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
           </div>
         </div>
       </div>
-      <ContinueButton onClick={handleContinue} text="Continue to payment" />
+      <ContinueButton onClick={handleContinue} text="Continue" />
     </div>
   );
 };

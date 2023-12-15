@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react";
 import ErrorMessage from "@/components/ErrorMessage";
 import Loading from "@/app/loading";
 import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
+import { useFormContext } from "@/context/FormContext";
 
 const SuccessPage = () => {
   const [giftData, setGiftData] = useState([
@@ -20,8 +21,11 @@ const SuccessPage = () => {
       senderName: "",
     },
   ]);
+  const { receiverInfo, budget, personalMessage } = useFormContext();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  console.log(receiverInfo, budget, personalMessage, "data from context");
 
   const { data: session } = useSession();
   const { user } = session ?? {};
@@ -54,8 +58,10 @@ const SuccessPage = () => {
     const fetchUserInfo = async () => {
       try {
         const fetchedUser = await fetchUserByEmail(user?.email as string);
+        
+        const storedData = window.localStorage.getItem("giftData");
 
-        const storedData = localStorage.getItem("giftData");
+        console.log(storedData, "data from localstorage");
 
         if (storedData) {
           const parsedData = JSON.parse(storedData);
@@ -74,7 +80,7 @@ const SuccessPage = () => {
 
           setGiftData(transformedGiftData);
         }
-        await createGift();
+        // await createGift();
       } catch (error: any) {
         console.log("Error fetching user data:", error);
         setIsLoading(false);

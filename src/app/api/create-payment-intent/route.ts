@@ -7,15 +7,21 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 });
 
 export async function POST(req: NextRequest) {
-  const { data } = await req.json();
-  const { amount } = data;
+  const data = await req.json();
+  console.log(data, "data from api");
+  const { amount: total } = data;
   try {
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: Number(amount) * 100,
+      amount: Number(total) * 100,
       currency: "USD",
+      automatic_payment_methods: {
+        enabled: true,
+      },
     });
 
-    return new NextResponse(paymentIntent.client_secret, { status: 200 });
+    return new NextResponse(JSON.stringify(paymentIntent.client_secret), {
+      status: 200,
+    });
   } catch (error: any) {
     return new NextResponse(error, {
       status: 400,
