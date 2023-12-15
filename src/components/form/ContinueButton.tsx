@@ -16,7 +16,9 @@ const ContinueButton: React.FC<ContinueButtonProps> = ({
   return (
     <button
       disabled={disabled}
-      className="w-full bg-primary text-white text-lg py-2 px-4 mt-8 rounded-full"
+      className={`${
+        disabled ? "bg-blue-300" : "bg-primary"
+      } w-full text-white text-lg py-2 px-4 mt-8 rounded-full`}
       onClick={onClick}
       type="button"
     >

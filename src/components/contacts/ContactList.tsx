@@ -16,7 +16,7 @@ const ContactList: React.FC<ContactListProps> = ({
   onContactSelect,
 }) => {
   return (
-    <div>
+    <div className="h-[80%] overflow-y-scroll">
       {contacts.map((contact) => (
         <ContactItem
           key={contact.uuid}

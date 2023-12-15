@@ -5,16 +5,20 @@ import CSVUploader from "@/components/form/CSVUploader";
 import Papa from "papaparse";
 import { useSession } from "next-auth/react";
 import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
-import PaymentForm from "@/components/form/stripe/PaymentForm";
+import Loading from "@/app/loading";
+import Link from "next/link";
 
 const ImportContacts: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const { data: session } = useSession();
   const { user } = session ?? {};
 
-  const handleCSVUpload = (file: File) => {
+  const handleCSVUpload = async (file: File) => {
+    setIsLoading(true);
+
     Papa.parse(file, {
       complete: async (result) => {
         const fetchedUser = await fetchUserByEmail(user?.email as string);
@@ -32,28 +36,50 @@ const ImportContacts: React.FC = () => {
           });
 
           if (response.ok) {
+            setIsSuccess(true);
             setIsLoading(false);
+          } else {
+            setIsLoading(false);
+            setErrorMessage("Error uploading contacts.");
           }
         } catch (error: any) {
           console.log("Error creating contacts:", error);
           setIsLoading(false);
           setErrorMessage(error.message);
-          throw new Error("Error creating contacts.");
         }
       },
       header: true,
     });
   };
 
-  if (errorMessage) {
-    throw new Error(errorMessage);
-  }
-
   return (
     <div className="flex flex-col justify-center items-center min-h-screen">
-      {/* <h1 className="flex justify-start">Import Contacts</h1>
-      <CSVUploader onUpload={handleCSVUpload} /> */}
-      <PaymentForm onSubmit={() => {}} />
+      <h1 className="text-4xl font-bold mb-8">Import Contacts</h1>
+
+      {isLoading && <Loading />}
+
+      {!isLoading && !isSuccess && (
+        <>
+          <CSVUploader onUpload={handleCSVUpload} />
+          {errorMessage && <p className="text-red-500 mt-4">{errorMessage}</p>}
+        </>
+      )}
+
+      {isSuccess && (
+        <div className="">
+          <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 mb-10">
+            <p className="font-bold">Upload successful!</p>
+            <p>Your contacts have been imported.</p>
+          </div>
+
+          <Link
+            href={"/"}
+            className="bg-primary text-white text-lg py-2 px-8 rounded-full"
+          >
+            Send a Gift
+          </Link>
+        </div>
+      )}
     </div>
   );
 };
