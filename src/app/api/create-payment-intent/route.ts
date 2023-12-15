@@ -8,7 +8,6 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 export async function POST(req: NextRequest) {
   const data = await req.json();
-  console.log(data, "data from api");
   const { amount: total } = data;
   try {
     const paymentIntent = await stripe.paymentIntents.create({

@@ -2,25 +2,32 @@ import { FormContextProps } from "@/types/form";
 import React, { createContext, useContext, useState } from "react";
 
 const FormContext = createContext<FormContextProps>({
-  receiverInfo: [{
-    name: "",
-    email: "",
-    occasion: "",
-  }],
+  receiverInfo: [
+    {
+      name: "",
+      email: "",
+      occasion: "",
+    },
+  ],
   budget: "",
+  total: "",
   personalMessage: "",
   setReceiverInfo: () => {},
   setBudget: () => {},
+  setTotal: () => {},
   setPersonalMessage: () => {},
 });
 
 export const FormProvider = ({ children }: { children: any }) => {
-  const [receiverInfo, setReceiverInfo] = useState([{
-    name: "",
-    email: "",
-    occasion: "",
-  }]);
+  const [receiverInfo, setReceiverInfo] = useState([
+    {
+      name: "",
+      email: "",
+      occasion: "",
+    },
+  ]);
   const [budget, setBudget] = useState("");
+  const [total, setTotal] = useState("");
   const [personalMessage, setPersonalMessage] = useState("");
 
   return (
@@ -28,9 +35,11 @@ export const FormProvider = ({ children }: { children: any }) => {
       value={{
         receiverInfo,
         budget,
+        total,
         personalMessage,
         setReceiverInfo,
         setBudget,
+        setTotal,
         setPersonalMessage,
       }}
     >

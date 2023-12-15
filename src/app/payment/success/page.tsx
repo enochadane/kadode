@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 import ErrorMessage from "@/components/ErrorMessage";
 import Loading from "@/app/loading";
 import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
-import { useFormContext } from "@/context/FormContext";
+import { transformGiftData } from "@/utils/transformData";
 
 const SuccessPage = () => {
   const [giftData, setGiftData] = useState([
@@ -21,66 +21,31 @@ const SuccessPage = () => {
       senderName: "",
     },
   ]);
-  const { receiverInfo, budget, personalMessage } = useFormContext();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-
-  console.log(receiverInfo, budget, personalMessage, "data from context");
+  const [isUserFetched, setIsUserFetched] = useState(false);
 
   const { data: session } = useSession();
   const { user } = session ?? {};
-
-  const createGift = useCallback(async () => {
-    try {
-      const response = await fetch("/api/gifts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(giftData),
-      });
-
-      if (response.ok) {
-        setIsLoading(false);
-      }
-
-      const data = await response.json();
-      console.log(data, "create gift data.");
-    } catch (error: any) {
-      console.log("Error creating gift:", error);
-      setIsLoading(false);
-      setErrorMessage(error.message);
-      throw new Error("Error sending gift.");
-    }
-  }, [giftData]);
 
   useEffect(() => {
     const fetchUserInfo = async () => {
       try {
         const fetchedUser = await fetchUserByEmail(user?.email as string);
-        
+
         const storedData = window.localStorage.getItem("giftData");
-
-        console.log(storedData, "data from localstorage");
-
-        if (storedData) {
+        if (storedData && fetchedUser) {
           const parsedData = JSON.parse(storedData);
 
-          const transformedGiftData = parsedData.receiverInfo.map(
-            (receiver: any) => ({
-              giverUserUUID: fetchedUser.uuid,
-              receiverName: receiver.name,
-              receiverEmail: receiver.email,
-              occasion: receiver.occasion,
-              amount: parsedData.amount,
-              message: parsedData.message,
-              senderName: user?.name || user?.email,
-            })
+          const transformedGiftData = transformGiftData(
+            user?.name,
+            fetchedUser,
+            parsedData
           );
 
+          setIsUserFetched(true);
           setGiftData(transformedGiftData);
         }
-        // await createGift();
       } catch (error: any) {
         console.log("Error fetching user data:", error);
         setIsLoading(false);
@@ -89,11 +54,38 @@ const SuccessPage = () => {
       }
     };
 
-    if (user?.email && window.localStorage.getItem("giftData")) {
-      fetchUserInfo();
-      window.localStorage.clear();
-    }
-  }, [createGift, giftData, user?.email, user?.name]);
+    fetchUserInfo();
+  }, [user?.email]);
+
+  useEffect(() => {
+    const createGift = async () => {
+      if (isUserFetched) {
+        try {
+          const response = await fetch("/api/gifts", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(giftData),
+          });
+
+          if (response.ok) {
+            setIsLoading(false);
+          }
+
+          const data = await response.json();
+          console.log(data, "create gift data.");
+        } catch (error: any) {
+          console.log("Error creating gift:", error);
+          setIsLoading(false);
+          setErrorMessage(error.message);
+          throw new Error("Error sending gift.");
+        }
+      }
+    };
+
+    createGift();
+  }, [isUserFetched]);
 
   if (errorMessage) {
     throw new Error(errorMessage);
@@ -136,7 +128,7 @@ const SuccessPage = () => {
       <div className="space-y-5 text-center">
         <div className="text-gray-800 font-bold text-2xl">
           <p>
-            Your gift to
+            Your gift to{" "}
             {giftData.length > 1
               ? `${giftData.length} contacts`
               : giftData[0].receiverName}

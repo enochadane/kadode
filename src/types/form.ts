@@ -19,8 +19,10 @@ export interface FormContextProps {
     occasion: string;
   }[];
   budget: string;
+  total: string;
   personalMessage: string;
   setReceiverInfo: Dispatch<SetStateAction<any>>;
   setBudget: Dispatch<SetStateAction<any>>;
+  setTotal: Dispatch<SetStateAction<any>>;
   setPersonalMessage: Dispatch<SetStateAction<any>>;
 }

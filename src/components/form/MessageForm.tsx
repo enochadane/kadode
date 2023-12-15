@@ -1,21 +1,20 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 
 import ContinueButton from "@/components/form/ContinueButton";
 import { useFormContext } from "@/context/FormContext";
-import ErrorMessage from "../ErrorMessage";
-import Tiptap from "./Tiptap";
+import ErrorMessage from "@/components/ErrorMessage";
+import Tiptap from "@/components/form/Tiptap";
 
 interface MessageFormProps {
   onSubmit: Function;
 }
 
 const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
-  const { budget, receiverInfo, setPersonalMessage } = useFormContext();
-  const [amount, setAmount] = useState(budget);
-  const [priceId, setPriceId] = useState("");
+  const { budget, receiverInfo, setPersonalMessage, setTotal } =
+    useFormContext();
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -23,26 +22,11 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
     value.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
   const surchargeRate = 0.2;
-  const subtotal = amount;
-  const surcharge = parseInt(subtotal, 10) * surchargeRate;
-  const total = parseInt(subtotal, 10) + surcharge;
+  const subtotal = parseInt(budget, 10) * receiverInfo.length;
+  const surcharge = subtotal * surchargeRate;
+  const total = subtotal + surcharge;
 
-  // useEffect(() => {
-  //   const createPrice = async () => {
-  //     const response = await fetch("/api/create-price", {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({ total }),
-  //     });
-
-  //     const data = await response.json();
-  //     setPriceId(data.priceId);
-  //   };
-
-  //   createPrice();
-  // }, [total]);
+  setTotal(total);
 
   const handleChange = (richText: string) => {
     setMessage(richText);
@@ -55,27 +39,7 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
     }
 
     setErrorMessage(null);
-
     setPersonalMessage(message);
-
-    // localStorage.setItem(
-    //   "giftData",
-    //   JSON.stringify({
-    //     receiverInfo,
-    //     amount,
-    //     message,
-    //   })
-    // );
-
-    // const response = await fetch("/api/payment", {
-    //   method: "POST",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //   },
-    //   body: JSON.stringify({ priceId }),
-    // });
-    // const data = await response.json();
-    // window.location.assign(data);
 
     onSubmit();
   };
@@ -107,14 +71,14 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
             <div className="ml-4">
               <p className="text-lg">Amazon Gift Card</p>
               <span className="text-lg font-light">
-                {formatAmount(parseInt(amount, 10))}
+                {formatAmount(parseInt(budget, 10))}
               </span>
             </div>
           </div>
           <div className="p-4 border-y">
             <div className="flex items-center justify-between">
               <p>Item subtotal</p>
-              <span>{formatAmount(parseInt(subtotal))}</span>
+              <span>{formatAmount(subtotal)}</span>
             </div>
             <div className="flex items-center justify-between">
               <p>Surcharge</p>

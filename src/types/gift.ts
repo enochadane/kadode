@@ -1,5 +1,5 @@
 export interface Gift {
-  uuid: string;
+  uuid?: string;
   giverUserUUID: string;
   receiverName: string;
   receiverEmail: string;

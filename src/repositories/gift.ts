@@ -1,4 +1,3 @@
-import { eq } from "drizzle-orm";
 import { v4 as uuidv4 } from "uuid";
 
 import { dbConnection } from "@/db";
@@ -15,18 +14,26 @@ class GiftRepository {
   }
 
   static async create(
-    createData: Partial<Gift> | any
+    createGiftData: Partial<Gift[]> | any
   ): Promise<Partial<Gift> | any> {
-    const giftUUID = uuidv4();
-    const giftRepository = new GiftRepository(giftUUID);
-    const giftData = { uuid: giftUUID, ...createData };
-    const gift = await giftRepository.db.insert(gifts).values(giftData);
+    const giftRepository = new GiftRepository();
+    const giftsWithUUID = createGiftData.map((giftData: Gift) => {
+      const giftUUID = uuidv4();
+      return {
+        uuid: giftUUID,
+        ...giftData,
+      };
+    });
 
-    await sendKadodeMail({
-      senderName: createData.senderName,
-      message: createData.message,
-      giftCardLink: "#",
-      receiverEmail: createData.receiverEmail,
+    const gift = await giftRepository.db.insert(gifts).values(giftsWithUUID);
+
+    createGiftData.map(async (giftData: any) => {
+      await sendKadodeMail({
+        senderName: giftData.senderName,
+        message: giftData.message,
+        giftCardLink: "#",
+        receiverEmail: giftData.receiverEmail,
+      });
     });
 
     return gift;

@@ -13,19 +13,11 @@ interface PaymentFormProps {
 }
 
 const PaymentForm: React.FC<PaymentFormProps> = ({ onSubmit }) => {
-  const { budget, personalMessage, receiverInfo } = useFormContext();
-  const [amount, setAmount] = useState(budget);
+  const { total } = useFormContext();
   const [clientSecret, setClientSecret] = useState("");
 
   const stripePromise = loadStripe(
     process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
-  );
-
-  console.log(
-    budget,
-    personalMessage,
-    receiverInfo,
-    "data from payment form page"
   );
 
   useEffect(() => {
@@ -36,7 +28,9 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ onSubmit }) => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ amount: 89 }),
+          body: JSON.stringify({
+            amount: parseInt(total, 10),
+          }),
         });
         const clientSecret = await response.json();
         setClientSecret(clientSecret);
@@ -46,7 +40,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ onSubmit }) => {
     };
 
     createPaymentIntent();
-  }, [amount]);
+  }, [total]);
 
   return (
     <div className="p-4">

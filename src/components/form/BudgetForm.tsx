@@ -39,11 +39,7 @@ const BudgetForm: React.FC<BudgetFormProps> = ({ onSubmit }) => {
 
     setErrorMessage(null);
 
-    setBudget(
-      selectedBudget === "custom"
-        ? parseInt(customBudget, 10) * receiverInfo.length
-        : parseInt(selectedBudget, 10) * receiverInfo.length
-    );
+    setBudget(selectedBudget === "custom" ? customBudget : selectedBudget);
 
     onSubmit();
   };

@@ -24,23 +24,27 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
   const [showContactOverlay, setShowContactOverlay] = useState(false);
   const [contacts, setContacts] = useState([]);
   const [selectedContacts, setSelectedContacts] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
   const { setReceiverInfo } = useFormContext();
 
   const { data: session } = useSession();
   const { user } = session ?? {};
   useEffect(() => {
     const fetchContacts = async () => {
+      setIsLoading(true);
       try {
         const fetchedUser = await fetchUserByEmail(user?.email as string);
         const response = await fetch(`/api/contacts?uuid=${fetchedUser.uuid}`);
         if (response.ok) {
           const data = await response.json();
           setContacts(data.contacts);
+          setIsLoading(false);
         } else {
           console.error("Failed to fetch contacts");
         }
       } catch (error: any) {
         console.error("Error fetching contacts:", error);
+        setIsLoading(false);
         throw new Error(error.message);
       }
     };
