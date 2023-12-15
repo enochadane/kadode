@@ -14,7 +14,7 @@ const BudgetForm: React.FC<BudgetFormProps> = ({ onSubmit }) => {
   const [selectedBudget, setselectedBudget] = useState("");
   const [customBudget, setCustomBudget] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const { setBudget } = useFormContext();
+  const { setBudget, receiverInfo } = useFormContext();
 
   const handleContinue = () => {
     if (!selectedBudget && !customBudget) {
@@ -39,7 +39,11 @@ const BudgetForm: React.FC<BudgetFormProps> = ({ onSubmit }) => {
 
     setErrorMessage(null);
 
-    setBudget(selectedBudget === "custom" ? customBudget : selectedBudget);
+    setBudget(
+      selectedBudget === "custom"
+        ? parseInt(customBudget, 10) * receiverInfo.length
+        : parseInt(selectedBudget, 10) * receiverInfo.length
+    );
 
     onSubmit();
   };

@@ -10,6 +10,7 @@ import { useFormContext } from "@/context/FormContext";
 import ErrorMessage from "@/components/ErrorMessage";
 import ContactOverlay from "@/components/contacts/ContactOverlay";
 import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
+import { Contact as IContact } from "@/types/contact";
 
 interface GiftFormProps {
   onSubmit: Function;
@@ -58,17 +59,28 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
   };
 
   const handleContinue = () => {
-    if (!name || !email || !occasion) {
+    if (((!name || !email) && selectedContacts.length <= 0) || !occasion) {
       setErrorMessage("Please fill in all the required fields.");
       return;
     }
 
     setErrorMessage(null);
-    setReceiverInfo({
-      name,
-      email,
-      occasion,
-    });
+
+    let selectedContactsInfo;
+
+    if (selectedContacts.length > 0) {
+      selectedContactsInfo = contacts
+        .filter((contact: IContact) => selectedContacts.includes(contact.uuid))
+        .map((contact: IContact) => ({
+          name: `${contact.firstName} ${contact.lastName}`,
+          email: contact.email,
+          occasion,
+        }));
+    } else {
+      selectedContactsInfo = [{ name, email, occasion }];
+    }
+
+    setReceiverInfo(selectedContactsInfo);
 
     onSubmit();
   };

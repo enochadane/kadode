@@ -17,7 +17,7 @@ export interface FormContextProps {
     name: string;
     email: string;
     occasion: string;
-  };
+  }[];
   budget: string;
   personalMessage: string;
   setReceiverInfo: Dispatch<SetStateAction<any>>;

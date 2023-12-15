@@ -9,7 +9,7 @@ export const contacts = pgTable("contacts", {
   userUUID: varchar("userUUID", { length: 256 }).references(() => users.uuid),
   firstName: text("firstName").notNull(),
   lastName: text("lastName").notNull(),
-  email: text("email").notNull().unique(),
+  email: text("email").notNull(),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
   updatedAt: timestamp("updatedAt").notNull().defaultNow(),
 });

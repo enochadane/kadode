@@ -37,7 +37,6 @@ const Tiptap = ({ message, onChange }: TiptapProps) => {
     },
     onUpdate({ editor }) {
       onChange(editor.getHTML());
-      console.log(editor.getHTML());
     },
   });
 

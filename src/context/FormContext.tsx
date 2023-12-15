@@ -2,11 +2,11 @@ import { FormContextProps } from "@/types/form";
 import React, { createContext, useContext, useState } from "react";
 
 const FormContext = createContext<FormContextProps>({
-  receiverInfo: {
+  receiverInfo: [{
     name: "",
     email: "",
     occasion: "",
-  },
+  }],
   budget: "",
   personalMessage: "",
   setReceiverInfo: () => {},
@@ -15,11 +15,11 @@ const FormContext = createContext<FormContextProps>({
 });
 
 export const FormProvider = ({ children }: { children: any }) => {
-  const [receiverInfo, setReceiverInfo] = useState({
+  const [receiverInfo, setReceiverInfo] = useState([{
     name: "",
     email: "",
     occasion: "",
-  });
+  }]);
   const [budget, setBudget] = useState("");
   const [personalMessage, setPersonalMessage] = useState("");
 

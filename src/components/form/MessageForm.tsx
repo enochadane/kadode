@@ -61,9 +61,7 @@ const MessageForm: React.FC<MessageFormProps> = ({ onSubmit }) => {
     localStorage.setItem(
       "giftData",
       JSON.stringify({
-        receiverName: receiverInfo.name,
-        receiverEmail: receiverInfo.email,
-        occasion: receiverInfo.occasion,
+        receiverInfo,
         amount,
         message,
       })
