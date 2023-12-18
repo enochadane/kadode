@@ -1,23 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 
 interface CsvUploadProps {
   onUpload: Function;
 }
 
 const CsvUpload = ({ onUpload }: CsvUploadProps) => {
-  const [file, setFile] = useState<File | null>(null);
-
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files ? e.target.files[0] : null;
-    setFile(selectedFile);
-  };
-
-  const handleSubmit = () => {
-    if (file) {
-      onUpload(file);
-    }
+    onUpload(selectedFile);
   };
 
   return (
@@ -48,14 +40,6 @@ const CsvUpload = ({ onUpload }: CsvUploadProps) => {
         className="hidden"
         onChange={handleFileUpload}
       />
-      {file && (
-        <button
-          onClick={handleSubmit}
-          className="bg-primary text-white text-lg py-2 px-8 mt-8 rounded-full"
-        >
-          Upload CSV
-        </button>
-      )}
     </div>
   );
 };
