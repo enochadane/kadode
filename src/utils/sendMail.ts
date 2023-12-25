@@ -5,7 +5,7 @@ import { generateEmailTemplate } from "./emailTemplate";
 interface MailInputs {
   senderName: string;
   message: string;
-  giftCardLink: string;
+  gcClaimCode: string;
   receiverEmail: string;
 }
 
@@ -23,14 +23,14 @@ const client = mailgun.client({
 export const sendKadodeMail = async ({
   senderName,
   message,
-  giftCardLink,
+  gcClaimCode,
   receiverEmail,
 }: MailInputs) => {
   const messageData = {
     from: "Kadode <admin@kadode.app>",
     to: receiverEmail,
     subject: "You got a Gift Card!",
-    html: generateEmailTemplate({ name: senderName, message, giftCardLink }),
+    html: generateEmailTemplate({ name: senderName, message, gcClaimCode }),
   };
 
   try {

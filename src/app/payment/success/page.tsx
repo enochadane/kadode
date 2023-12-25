@@ -86,7 +86,7 @@ const SuccessPage = () => {
               partnerId: "Wo68c",
               value: {
                 currencyCode: "CAD",
-                amount: 1,
+                amount: parseInt(gift.amount, 10),
               },
             };
 
@@ -113,8 +113,8 @@ const SuccessPage = () => {
                 body: JSON.stringify(createGiftCardData),
               },
               {
-                accessKeyId: "AGCOD_ID_2_PLACEHOLDER",
-                secretAccessKey: "AGCOD_SECRET_2_PLACEHOLDER",
+                accessKeyId: process.env.AGCOD_ACCESS_KEY,
+                secretAccessKey: process.env.AGCOD_SECRET_KEY,
               }
             );
 
@@ -141,8 +141,6 @@ const SuccessPage = () => {
             }
 
             const giftCardData = await giftCardResponse.json();
-
-            console.log(giftCardResponse, giftCardData, "gift card response");
             return { ...gift, claimCode: giftCardData.gcClaimCode };
           })
         );

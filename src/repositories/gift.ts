@@ -31,7 +31,7 @@ class GiftRepository {
       await sendKadodeMail({
         senderName: giftData.senderName,
         message: giftData.message,
-        giftCardLink: "#",
+        gcClaimCode: giftData.claimCode,
         receiverEmail: giftData.receiverEmail,
       });
     });

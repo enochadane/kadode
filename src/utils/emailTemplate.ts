@@ -1,13 +1,13 @@
 interface EmailInput {
   name: string;
   message: string;
-  giftCardLink: string;
+  gcClaimCode: string;
 }
 
 export const generateEmailTemplate = ({
   name,
   message,
-  giftCardLink,
+  gcClaimCode,
 }: EmailInput) => {
   return `
     <!DOCTYPE html>
@@ -125,7 +125,7 @@ export const generateEmailTemplate = ({
               ${message}
             </div>
             <div class="button-container">
-              <a href="#" class="button" style="text-decoration: none; color: #ffffff; font-weight: bold; font-size: 16px;">
+              <a href="${process.env.DOMAIN}/redeem-gift?claimCode=${gcClaimCode}" class="button" style="text-decoration: none; color: #ffffff; font-weight: bold; font-size: 12px;">
                 <p class="button-text">Claim your Gift</p>
               </a>
             </div>
