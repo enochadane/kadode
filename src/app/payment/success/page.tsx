@@ -1,13 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSession } from "next-auth/react";
+import { v4 as uuidv4 } from "uuid";
+import aws4 from "aws4";
+import CryptoJS from "crypto-js";
+
 import ErrorMessage from "@/components/ErrorMessage";
 import Loading from "@/app/loading";
 import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
 import { transformGiftData } from "@/utils/transformData";
+import { formattedCurrentTime } from "@/utils/formatDateTime";
 
 const SuccessPage = () => {
   const [giftData, setGiftData] = useState([
@@ -19,11 +24,25 @@ const SuccessPage = () => {
       amount: "",
       message: "",
       senderName: "",
+      claimCode: "",
     },
   ]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isUserFetched, setIsUserFetched] = useState(false);
+  const [giftCards, setGiftCards] = useState([
+    {
+      giverUserUUID: "",
+      receiverName: "",
+      receiverEmail: "",
+      occasion: "",
+      amount: "",
+      message: "",
+      senderName: "",
+      claimCode: "",
+    },
+  ]);
+  const [giftCardsCreated, setGiftCardsCreated] = useState(false);
 
   const { data: session } = useSession();
   const { user } = session ?? {};
@@ -58,34 +77,118 @@ const SuccessPage = () => {
   }, [user?.email]);
 
   useEffect(() => {
+    const createGiftCards = async () => {
+      try {
+        const giftCards = await Promise.all(
+          giftData.map(async (gift) => {
+            const createGiftCardData = {
+              creationRequestId: `Wo68c${uuidv4().substring(0, 20)}`,
+              partnerId: "Wo68c",
+              value: {
+                currencyCode: "CAD",
+                amount: 1,
+              },
+            };
+
+            const payloadHash = CryptoJS.SHA256(
+              JSON.stringify(createGiftCardData)
+            ).toString(CryptoJS.enc.Hex);
+
+            const signRes = aws4.sign(
+              {
+                service: "AGCODService",
+                region: "us-east-1",
+                host: "agcod-v2-gamma.amazon.com",
+                path: "/CreateGiftCard",
+                method: "POST",
+                headers: {
+                  Accept: "application/json",
+                  "Content-Type": "application/json",
+                  Host: "agcod-v2-gamma.amazon.com",
+                  "X-Amz-Date": formattedCurrentTime(),
+                  "X-Amz-Target":
+                    "com.amazonaws.agcod.AGCODService.CreateGiftCard",
+                  "x-amz-content-sha256": payloadHash,
+                },
+                body: JSON.stringify(createGiftCardData),
+              },
+              {
+                accessKeyId: "AGCOD_ID_2_PLACEHOLDER",
+                secretAccessKey: "AGCOD_SECRET_2_PLACEHOLDER",
+              }
+            );
+
+            const giftCardResponse = await fetch(
+              "https://agcod-v2-gamma.amazon.com/CreateGiftCard",
+              {
+                method: "POST",
+                headers: {
+                  Authorization: signRes.headers?.Authorization as string,
+                  Accept: "application/json",
+                  "Content-Type": "application/json",
+                  Host: "agcod-v2-gamma.amazon.com",
+                  "X-Amz-Date": formattedCurrentTime(),
+                  "X-Amz-Target":
+                    "com.amazonaws.agcod.AGCODService.CreateGiftCard",
+                  "x-amz-content-sha256": payloadHash,
+                },
+                body: JSON.stringify(createGiftCardData),
+              }
+            );
+
+            if (!giftCardResponse.ok) {
+              throw new Error("Error creating gift card");
+            }
+
+            const giftCardData = await giftCardResponse.json();
+
+            console.log(giftCardResponse, giftCardData, "gift card response");
+            return { ...gift, claimCode: giftCardData.gcClaimCode };
+          })
+        );
+        setGiftCardsCreated(true);
+        setGiftCards(giftCards);
+      } catch (error: any) {
+        console.log("Error creating gift:", error);
+        setIsLoading(false);
+        setErrorMessage(error.message);
+        throw new Error("Error sending gift.");
+      }
+    };
+    if (isUserFetched) {
+      createGiftCards();
+    }
+  }, [isUserFetched]);
+
+  useEffect(() => {
     const createGift = async () => {
-      if (isUserFetched) {
-        try {
-          const response = await fetch("/api/gifts", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(giftData),
-          });
+      try {
+        const response = await fetch("/api/gifts", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(giftCards),
+        });
 
-          if (response.ok) {
-            setIsLoading(false);
-          }
-
-          const data = await response.json();
-          console.log(data, "create gift data.");
-        } catch (error: any) {
-          console.log("Error creating gift:", error);
+        if (response.ok) {
           setIsLoading(false);
-          setErrorMessage(error.message);
-          throw new Error("Error sending gift.");
         }
+
+        const data = await response.json();
+        console.log(data, "create gift data.");
+      } catch (error: any) {
+        console.log("Error creating gift:", error);
+        setIsLoading(false);
+        setErrorMessage(error.message);
+        throw new Error("Error sending gift.");
       }
     };
 
-    createGift();
-  }, [isUserFetched]);
+    if (isUserFetched && giftCardsCreated) {
+      createGift();
+    }
+  }, [isUserFetched, giftCardsCreated]);
 
   if (errorMessage) {
     throw new Error(errorMessage);
