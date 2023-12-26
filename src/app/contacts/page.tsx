@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import CSVUploader from "@/components/form/contacts/CSVUploader";
 import Papa from "papaparse";
 import { useSession } from "next-auth/react";
-import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
 import Loading from "@/app/loading";
 import Link from "next/link";
 
@@ -60,7 +59,8 @@ const ImportContacts: React.FC = () => {
       email: row[columnMapping.email],
     }));
 
-    const fetchedUser = await fetchUserByEmail(user?.email as string);
+    const userData = window.localStorage.getItem("loggedInUser");
+    const loggedInUser = JSON.parse(userData || "");
 
     try {
       const response = await fetch("/api/contacts", {
@@ -70,7 +70,7 @@ const ImportContacts: React.FC = () => {
         },
         body: JSON.stringify({
           contacts: transformedData,
-          userUUID: fetchedUser.uuid,
+          userUUID: loggedInUser.uuid,
         }),
       });
 

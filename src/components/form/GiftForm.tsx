@@ -9,7 +9,6 @@ import ContinueButton from "@/components/form/ContinueButton";
 import { useFormContext } from "@/context/FormContext";
 import ErrorMessage from "@/components/ErrorMessage";
 import ContactOverlay from "@/components/contacts/ContactOverlay";
-import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
 import { Contact as IContact } from "@/types/contact";
 
 interface GiftFormProps {
@@ -33,8 +32,10 @@ const GiftForm: React.FC<GiftFormProps> = ({ onSubmit }) => {
     const fetchContacts = async () => {
       setIsLoading(true);
       try {
-        const fetchedUser = await fetchUserByEmail(user?.email as string);
-        const response = await fetch(`/api/contacts?uuid=${fetchedUser.uuid}`);
+        const userData = window.localStorage.getItem("loggedInUser");
+        const loggedInUser = JSON.parse(userData || "");
+
+        const response = await fetch(`/api/contacts?uuid=${loggedInUser.uuid}`);
         if (response.ok) {
           const data = await response.json();
           setContacts(data.contacts);

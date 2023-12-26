@@ -10,7 +10,6 @@ import CryptoJS from "crypto-js";
 
 import ErrorMessage from "@/components/ErrorMessage";
 import Loading from "@/app/loading";
-import { fetchUserByEmail } from "@/utils/fetchUserByEmail";
 import { transformGiftData } from "@/utils/transformData";
 import { formattedCurrentTime } from "@/utils/formatDateTime";
 
@@ -50,15 +49,16 @@ const SuccessPage = () => {
   useEffect(() => {
     const fetchUserInfo = async () => {
       try {
-        const fetchedUser = await fetchUserByEmail(user?.email as string);
+        const userData = window.localStorage.getItem("loggedInUser");
+        const loggedInUser = JSON.parse(userData || "");
 
         const storedData = window.localStorage.getItem("giftData");
-        if (storedData && fetchedUser) {
+        if (storedData && loggedInUser) {
           const parsedData = JSON.parse(storedData);
 
           const transformedGiftData = transformGiftData(
             user?.name,
-            fetchedUser,
+            loggedInUser,
             parsedData
           );
 

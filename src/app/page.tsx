@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Gift from "@/app/gift/page";
 import Navigation from "@/components/Navigation";
@@ -11,6 +11,26 @@ import SignInPage from "./signin/page";
 export default function Home() {
   const { data: session } = useSession();
 
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        if (session?.user?.email) {
+          const response = await fetch(
+            `/api/users?email=${session.user.email}`
+          );
+          const userData = await response.json();
+          const { user } = userData;
+
+          localStorage.setItem("loggedInUser", JSON.stringify(user));
+        }
+      } catch (error: any) {
+        console.log(error.message);
+        throw new Error(error.message);
+      }
+    };
+
+    fetchData();
+  }, [session?.user?.email]);
   return !session ? <SignInPage /> : <HomePage />;
 }
 
