@@ -113,8 +113,8 @@ const SuccessPage = () => {
                 body: JSON.stringify(createGiftCardData),
               },
               {
-                accessKeyId: "AGCOD_ID_PLACEHOLDER",
-                secretAccessKey: "AGCOD_SECRET_PLACEHOLDER",
+                accessKeyId: process.env.NEXT_PUBLIC_AGCOD_ACCESS_KEY,
+                secretAccessKey: process.env.NEXT_PUBLIC_AGCOD_SECRET_KEY,
               }
             );
 
